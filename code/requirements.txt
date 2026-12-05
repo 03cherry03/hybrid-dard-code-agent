@@ -1,0 +1,3 @@
+# Compatibility entry point. Use the isolated environment setup script; do not
+# install evaluator dependencies into the inference environment or base.
+-r requirements.inference.txt

@@ -1,0 +1,20 @@
+HybridDARD V3 Windows patch
+
+Code:
+- code/orchestration/hybrid_orchestrator.py
+- code/scripts/run_hybrid_orchestrator.py
+- code/scripts/run_windows_5060ti_12x5.py
+
+Fixture:
+- data/public_tests/windows_mbpp12_public_v2.json (new)
+- data/public_tests/windows_mbpp12_public_v1.json (retained for audit)
+
+Tests:
+- code/tests/test_orchestration_v3.py (new)
+
+Documentation:
+- README_ORCHESTRATION_V3.md (new)
+- V3_CHANGELOG.txt (new)
+
+No frozen validation test_source or trained model files changed.
+V3 runs use new output folders and do NOT overwrite previous experiment results.

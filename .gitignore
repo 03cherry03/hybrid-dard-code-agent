@@ -1,0 +1,13 @@
+
+# Runtime data and results; keep README and placeholders
+/data/*
+!/data/README.md
+/out/*
+!/out/README.md
+**/__pycache__/
+*.pyc
+
+# Python virtual environments
+.venv/
+venv/
+.venv_*/
