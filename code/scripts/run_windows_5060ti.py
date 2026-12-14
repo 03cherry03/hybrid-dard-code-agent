@@ -98,7 +98,8 @@ def main(argv=None):
                          help="Explicitly accept running generated Python on this host (NOT sandboxed)")
     gate, passthrough = wrapper.parse_known_args(argv)
     is_dry = "--dry-run" in passthrough
-    if not gate.allow_local_code_execution and not is_dry:
+    is_help = any(flag in passthrough for flag in ("-h", "--help"))
+    if not gate.allow_local_code_execution and not is_dry and not is_help:
         raise SystemExit(
             "STOP: Generated code may read/change your files or access the network.\n"
             "Use a disposable VM/Windows Sandbox for evaluation. To opt in despite this risk, "

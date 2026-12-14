@@ -1,4 +1,7 @@
-HybridDARD V3 Windows patch
+HybridDARD V3 changes included in the final standalone package
+
+This records the original V3 changes. The final ZIP includes the assembled
+workspace; earlier patch ZIPs are not required. Start with [README.md](README.md).
 
 Code:
 - code/orchestration/hybrid_orchestrator.py
@@ -7,7 +10,7 @@ Code:
 
 Fixture:
 - data/public_tests/windows_mbpp12_public_v2.json (new)
-- data/public_tests/windows_mbpp12_public_v1.json (retained for audit)
+- The historical V1 fixture is not included; V2 is the runtime default.
 
 Tests:
 - code/tests/test_orchestration_v3.py (new)

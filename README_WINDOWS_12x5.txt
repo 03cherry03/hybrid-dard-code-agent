@@ -1,13 +1,17 @@
-HybridDARD Windows 5060 Ti 16GB: MBPP 12 tasks x 5 modes, public tests + uncertainty routing v2.
+HybridDARD Windows 5060 Ti 16GB: MBPP 12 tasks x 5 modes, Orchestration V3.
 
-The provided cumulative patch can be extracted over an existing workspace.
-It includes the prior 12 public test snippets (12/12), plus the revised
-orchestrator, DARD confidence telemetry, tests and reporting.
+Extract the final ZIP and open a terminal in hybrid-dard-workspace.
+The standalone package includes the 12 V2 public-contract fixtures (12/12),
+the V3 orchestrator, DARD confidence telemetry, tests and reporting.
+Earlier patch ZIPs are not required. See [README.md](README.md) for setup and
+[README_ORCHESTRATION_V3.md](README_ORCHESTRATION_V3.md) for the current policy.
 
 Default: public tests ON; uncertainty routing ON for dard_repair and hybrid;
 uncertainty routing OFF for ar_only, ar_repair, dard_only baselines.
 The default exploratory mean verified-token probability threshold is 0.85.
 This is NOT calibrated probability of code correctness.
+V3 defaults: DARD 128 tokens; AR 384 tokens; one 768-token retry after AR
+length exhaustion; DARD repair up to 1; AR-repair baseline up to 2 repairs.
 
 PowerShell (one line at a time, in hybrid-dard-workspace):
   .\run_windows_5060ti_12x5.cmd --dry-run
@@ -23,7 +27,8 @@ credentials, or unrestricted network. Windows Python -I is NOT a secure sandbox.
 Outputs in new time-stamped out/windows_5060ti_12x5_<timestamp>/:
   grade_table.csv, case_comparison.csv, public_feedback_table.csv,
   RESULTS.txt, experiment_manifest.json and per-mode case_results.jsonl.
-Existing models/venv and previous output folders are untouched.
+Prepared models/venv may be reused; a fresh installation needs the setup
+described in README.md. Each run uses a new output folder.
 
 Scientific limitations: these 12 MBPP tasks are a development cohort already
 inspected in previous experiments, not a pristine holdout. Some public tests

@@ -1,5 +1,8 @@
 # HybridDARD 통합 실행: Orchestrator + 코드 테스트 통과율 + DARD 프로파일링
 
+최종 통합 ZIP의 Linux/H100 실행 안내입니다. Windows 실행과 전체 구성은
+[README.md](README.md)를 참고하세요. 압축을 푼 `hybrid-dard-workspace`에서 시작합니다.
+
 **이 폴더 하나로 실험합니다.** 원본 GitHub 프로젝트 + 앞서 제작한 Orchestrator + H100 4-GPU Slurm 실행기를 합쳤습니다. `run_hybrid_profile_grade_h100_4gpu.sbatch`가 주 실행 파일이며, 이전에 사용한 이름인 `run_dard_profile_h100_4gpu.sbatch`도 **동일한 통합 실행 파일**로 갱신되어 있습니다.
 
 ## 1. 디렉터리
@@ -31,7 +34,7 @@ hybrid-dard-workspace/
 ## 2. GPU 서버 최초 준비 (로그인 노드, 한 번만)
 
 ```bash
-cd /home/sujin/psj/hybrid-dard-workspace  # 실제 압축 해제 위치로 변경
+cd /path/to/hybrid-dard-workspace  # 실제 압축 해제 위치로 변경
 bash setup_profile.sh init
 bash setup_profile.sh env            # Conda 설치/패키지/언어 툴체인 (대용량)
 bash setup_profile.sh datasets       # 공식 HumanEval/MBPP/MultiPL-E/EvalPlus 데이터
@@ -58,10 +61,15 @@ ls -lh data/models/ce-only-r32-1200-v1/adapter/adapter_model.safetensors
 
 `adapter_config.json`은 함께 들어 있습니다. 잘못된 포인터가 남아 있으면 **batch가 GPU에서 모델을 적재하기 전에** 명확한 오류와 함께 중단됩니다. LoRA 없이 구조만 확인하려면 `BASE_DIFFUSION=1`로 실행할 수 있지만, **그 결과는 중간발표의 CE-only 모델 결과와 비교할 수 없습니다.**
 
-## 3. 제출 (기본: 네 언어 × 3문제, 네 방식 + 프로파일링)
+## 3. 제출 (기본: 네 언어 × 3문제, 다섯 방식 + 프로파일링)
+
+실행 전 `.sbatch` 파일의 `--partition`, `--account`, `--gres`를 사용할 서버의
+설정에 맞추세요. 포함된 값은 기존 H100 서버용 예시입니다. Slurm 로그 경로로
+사용하는 `out/` 폴더는 작업을 제출하기 전에 존재해야 합니다.
 
 ```bash
-cd /home/sujin/psj/hybrid-dard-workspace
+cd /path/to/hybrid-dard-workspace  # 실제 압축 해제 위치로 변경
+mkdir -p out
 sbatch --export=ALL run_hybrid_profile_grade_h100_4gpu.sbatch
 ```
 
@@ -143,7 +151,7 @@ out/hybrid_grade_profile_JOBID/
 
 ## 5. 중요한 주의사항
 
-1. **실제 H100에서 아직 실험을 실행한 것은 아닙니다.** 코드가 이어지고, CLI 인자/결과 집계/CPU mock 테스트가 통과하는지만 검증했습니다.
+1. **원본 통합본 작성 당시 실제 H100 추론은 수행하지 않았습니다.** 당시 검증은 CLI 인자/결과 집계/CPU mock 테스트였습니다. 최종 ZIP 정리 과정의 검증 범위는 [README.md](README.md)에 기록합니다.
 2. **최종 Holdout은 기본 실험에 사용하지 않습니다.** Validation으로 정책을 고정한 다음, 최종 평가를 한 번만 수행해야 합니다. `TASKS_FILE=data/frozen/ce-only-r32-1200-v1/holdout_tasks.jsonl ALLOW_HOLDOUT=1`은 그때만 사용하세요.
 3. 기존 `evaluation.py`는 프로세스 시간·출력 제한만 있는 **로컬 코드 실행기**입니다. Docker/VM처럼 OS 권한이 격리된 안전한 Sandbox가 아닙니다. 학교 서버의 보안 규정에 맞는 신뢰할 수 있는 실행 환경에서만 사용하세요.
 4. H100 네 장을 병렬 사용하지만 **데이터 병렬 학습/DDP가 아니라 언어별 독립 추론**입니다. 네 작업이 서버 CPU·I/O를 공유하므로 latency 수치는 주의해서 해석해야 합니다.

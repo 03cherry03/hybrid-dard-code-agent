@@ -1,9 +1,15 @@
 HybridDARD Windows 5060 Ti: independent public functional tests for the 12x5 pilot
 ================================================================================
 
-WHAT CHANGED
+This describes the public-test feature introduced before V3, with the V2
+prompt-contract fixture used by the final V3 package. Start with
+[README.md](README.md); current policy details are in
+[README_ORCHESTRATION_V3.md](README_ORCHESTRATION_V3.md).
+
+PUBLIC TESTS INCLUDED IN THE FINAL PACKAGE
 - 12 newly written public test snippets, one for each selected Python MBPP task.
-- New public suite: data/public_tests/windows_mbpp12_public_v1.json
+- Runtime public suite: data/public_tests/windows_mbpp12_public_v2.json
+- The earlier V1 fixture is historical and is not included in this package.
 - The runner injects them into feedback_test_source in a COPY of task records.
 - Original data/frozen/.../validation_tasks.jsonl is NOT modified.
 - Original test_source (sealed final test assertions) is NOT copied or read to
@@ -11,18 +17,18 @@ WHAT CHANGED
   is frozen, never to decide repair or fallback.
 - Every mode uses the same 12 tasks and the same public tests.
 
-HOW TO APPLY ON AN ALREADY INSTALLED WINDOWS PROJECT
-1. Open PowerShell in your existing hybrid-dard-workspace directory.
-2. Extract the patch zip into that exact directory (overwrite files):
-   Expand-Archive -Path "$HOME\Downloads\HybridDARD_Windows_5060Ti_MBPP12_PublicTests_patch.zip" -DestinationPath . -Force
+HOW TO RUN THE STANDALONE PACKAGE
+1. Extract the final ZIP and open PowerShell in hybrid-dard-workspace.
+2. If this is a new installation, prepare the environment as described in
+   README.md. No earlier patch ZIP is needed.
 3. Verify that there are now 12 public test cases:
    .\run_windows_5060ti_12x5.cmd --dry-run
    Look for: [12x5] Public functional tests: 12 / 12
 4. Actual evaluation (DANGER: executes generated code without OS sandbox):
    .\run_windows_5060ti_12x5.cmd --allow-local-code-execution
 5. To repeat the original syntax-only 12x5 control condition, optionally:
-   .\run_windows_5060ti_12x5.cmd --no-public-tests --dry-run
-   .\run_windows_5060ti_12x5.cmd --no-public-tests --allow-local-code-execution
+   .\run_windows_5060ti_12x5.cmd --no-public-tests --no-uncertainty-routing --dry-run
+   .\run_windows_5060ti_12x5.cmd --no-public-tests --no-uncertainty-routing --allow-local-code-execution
 
 DO NOT RUN STEP 4 OR STEP 5 ON AN ORDINARY PERSONAL WINDOWS PC CONTAINING
 SECRETS, PRIVATE FILES OR CREDENTIALS. Use a disposable isolated VM with the
@@ -50,7 +56,7 @@ DATA INTEGRITY / SCIENTIFIC CAUTIONS
 - A valid, final performance claim requires fixing policies before an
   untouched evaluation split and a properly isolated code execution runner.
 
-ORCHESTRATION V2 NOTE
+UNCERTAINTY ROUTING (INTRODUCED IN V2, RETAINED IN V3)
 - Public tests are now combined with DARD incomplete/low verified-token confidence
   signals; see README_UNCERTAINTY_ROUTING_KO.txt.
 - Passes are never guaranteed by decoder confidence; sealed verdicts stay hidden.

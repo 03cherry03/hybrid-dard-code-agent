@@ -1,15 +1,20 @@
-HybridDARD 5060 Ti: Public-test + DARD uncertainty orchestration v2
-===============================================================
+HybridDARD 5060 Ti: V3에 포함된 Public-test + DARD uncertainty routing
+===================================================================
+
+V2에서 도입한 불확실성 기반 분기와 V3의 현재 기본값을 설명합니다.
+최종 통합 ZIP을 푼 hybrid-dard-workspace에서 실행하며, 이전 패치는 필요하지 않습니다.
+설치와 전체 실행 순서: [README.md](README.md)
+V3의 토큰 예산·길이 재시도·중복 수정 중단: [README_ORCHESTRATION_V3.md](README_ORCHESTRATION_V3.md)
 
 개선된 흐름 (Windows MBPP12 12x5 기본값 ON)
   DARD 생성
     -> 공개 기능 테스트 + DARD 내부 진단
     -> 기능 테스트 실패 OR DARD 미완료 OR 낮은 verified-token confidence
-    -> DARD Repair (기본 최대 2회, 동일한 공개 테스트로 검사)
-    -> 여전히 실패/불확실하면 AR Fallback (1회 독립 생성)
+    -> DARD Repair (V3 기본 최대 1회, 동일한 공개 테스트로 검사)
+    -> 여전히 실패/불확실하면 AR Fallback (길이 초과 시 1회 추가 재생성 가능)
     -> 최종 코드 고정 후 Sealed Test 1회
 
-이번 변경의 실제 코드 동작
+불확실성 기반 분기의 실제 코드 동작
 - dard_decoder.py: 출력에 실제 내부 verified-token 확률의 평균/개수 기록.
   최종 정답일 확률로 해석할 수 없으며 accuracy calibrated 값이 아님.
   미완료/마스크 잔류는 별도 신호로 보고, 측정값 없으면 low confidence로 간주하지 않음.
@@ -27,8 +32,8 @@ HybridDARD 5060 Ti: Public-test + DARD uncertainty orchestration v2
 - 변경된 정책/소스 해시가 config.json에 기록되어 resume 정책 재현성 확보.
 
 실험 구성
-  ar_only      : AR 단독(unchanged)
-  ar_repair    : AR + 공개 테스트 Repair (unchanged)
+  ar_only      : AR 단독 (V3 길이 초과 재생성 적용)
+  ar_repair    : AR + 공개 테스트 Repair (V3 기본 최대 2회, 길이 재시도 별도)
   dard_only    : DARD 단독(uncertainty 경로를 적용하지 않음)
   dard_repair  : DARD + 공개 실패/불확실성 Repair
   hybrid       : DARD + 공개 실패/불확실성 Repair + AR Fallback
@@ -39,9 +44,9 @@ HybridDARD 5060 Ti: Public-test + DARD uncertainty orchestration v2
 이미 원래 12개 문제 결과를 확인한 상태이므로 이 실험은 development study이고
 clean holdout 결과가 아니다. 새로운 holdout에서 평가하기 전에 임계값 고정 필요.
 
-기존 Windows 작업공간에 패치 적용 (새 PowerShell, 기존 프로젝트 폴더)
-  cd "C:\Users\03che\Downloads\HybridDARD_Windows_5060Ti_16GB_full\hybrid-dard-workspace"
-  Expand-Archive -Path "$HOME\Downloads\HybridDARD_Windows_5060Ti_Orchestration_v2_patch.zip" -DestinationPath . -Force
+최종 통합본 준비
+  압축을 푼 hybrid-dard-workspace 폴더에서 PowerShell을 엽니다.
+  처음 설치하는 경우 README.md에 따라 setup_windows_5060ti.cmd를 먼저 실행합니다.
 
 실행 계획만 확인 (GPU/모델 필요 없음)
   .\run_windows_5060ti_12x5.cmd --dry-run
@@ -61,7 +66,8 @@ clean holdout 결과가 아니다. 새로운 holdout에서 평가하기 전에 �
   .\run_windows_5060ti_12x5.cmd --allow-local-code-execution
   => 비밀 정보가 없는 격리된 VM/샌드박스에서만 실행 권장.
 
-모델 재다운로드/venv 재설치 불필요. 기존 out 디렉터리는 건드리지 않음.
+기존에 준비한 모델/venv는 재사용할 수 있습니다. 새 설치에는 README.md의 준비 과정이 필요합니다.
+실행마다 새 output 폴더를 사용합니다.
 새 결과는 out/windows_5060ti_12x5_<timestamp>/
   grade_table.csv             : 최종 pass, model call, active wall 시간
   case_comparison.csv         : 각 문제별 hybrid fallback 이유/선택된 모델/복구 여부
@@ -70,8 +76,10 @@ clean holdout 결과가 아니다. 새로운 holdout에서 평가하기 전에 �
   <mode>/case_results.jsonl   : 각 생성의 uncertainty 및 공개 테스트 피드백 전체
   experiment_manifest.json    : 정책 및 공개 test fixture hash
 
-검증 수준
+원본 V2 패치 작성 시 검증 기록 (과거 기록)
 - CPU unit tests / mocked phased campaign + original regression tests 통과.
 - Windows 5060 Ti 실제 7B 5-mode 재실행은 수행하지 않음.
 - 새 confidence는 모델 내부 진단 지표이지 확률적으로 보정된 correctness가 아니며,
   Fallback 증가가 반드시 pass rate 개선을 보장하지 않음.
+
+최종 통합본의 검증 범위는 README.md를 참고하세요.

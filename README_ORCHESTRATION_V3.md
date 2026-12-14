@@ -1,8 +1,9 @@
 # HybridDARD Windows RTX 5060 Ti: Orchestration V3
 
-This patch is incremental on top of `HybridDARD_Windows_5060Ti_Orchestration_v2_patch.zip`.
-It **includes** the previous public-test and V2 routing features, so do not
-apply older patches after it. The ZIP paths are relative to `hybrid-dard-workspace`.
+This standalone package includes the V3 orchestrator, the previous public-test
+and V2 routing features, and the required task fixtures. Extract the final ZIP
+and work inside `hybrid-dard-workspace`; no earlier patch ZIP is required.
+Start with [README.md](README.md) for installation and the available entrypoints.
 
 ## What changes
 
@@ -33,11 +34,11 @@ apply older patches after it. The ZIP paths are relative to `hybrid-dard-workspa
 
 ## Windows installation (PowerShell)
 
-Open PowerShell in your already-working workspace, then run one line at a time:
+Open PowerShell in the extracted `hybrid-dard-workspace` directory. For a new
+installation, complete `setup_windows_5060ti.cmd` as described in
+[README.md](README.md), then run:
 
 ```powershell
-cd "C:\Users\03che\Downloads\HybridDARD_Windows_5060Ti_16GB_full\hybrid-dard-workspace"
-Expand-Archive -Path "$HOME\Downloads\HybridDARD_Windows_5060Ti_Orchestration_v3_patch.zip" -DestinationPath . -Force
 .\run_windows_5060ti_12x5.cmd --dry-run
 ```
 
@@ -87,7 +88,10 @@ For a fair A/B study of V3 policy behavior, use the same prompt-only public
 fixtures, both model identities, and consistent token budgets on a fresh set
 of tasks, then freeze the policy before evaluating an untouched holdout set.
 
-## Validation performed by patch author
+## Original V3 patch-author validation (historical)
+
+The following describes the original V3 development checks. See
+[README.md](README.md) for validation of this assembled package.
 
 - CPU unit tests for policy transitions, length retry, repeated code detection,
   prompt-contract metadata, and sealed-feedback isolation.

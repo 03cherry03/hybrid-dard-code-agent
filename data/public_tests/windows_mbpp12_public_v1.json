@@ -1,0 +1,67 @@
+{
+  "version": "windows_mbpp12_public_v1",
+  "provenance": "independently authored from public task prompts; never read or copied sealed assertions",
+  "caution": "These tests were authored after a local 12-task pilot; new scores are development/exploratory, not untouched holdout. Some prompts under-specify exact semantics. No sandbox isolation.",
+  "tests": {
+    "MBPP/151": {
+      "method": "direct_oracle",
+      "note": "Coprime means gcd is 1.",
+      "tests": "assert bool(is_coprime(8, 15)) is True, '8 and 15 have no common factor > 1'\nassert bool(is_coprime(12, 18)) is False, '12 and 18 have a common factor 6'\nassert bool(is_coprime(1, 9)) is True, '1 and 9 are coprime'\n"
+    },
+    "MBPP/176": {
+      "method": "direct_oracle",
+      "note": "Triangle perimeter is sum of three side lengths.",
+      "tests": "assert perimeter_triangle(3, 4, 5) == 12, '3+4+5 must equal 12'\nassert perimeter_triangle(6, 6, 6) == 18, '6+6+6 must equal 18'\n"
+    },
+    "MBPP/178": {
+      "method": "metamorphic_weak",
+      "note": "The prompt does not specify return type/format. Only check that a present literal and absent literal are observably distinguishable (return value or printed text).",
+      "tests": "import contextlib as _public_contextlib\nimport io as _public_io\n_public_capture_yes = _public_io.StringIO()\n_public_capture_no = _public_io.StringIO()\nwith _public_contextlib.redirect_stdout(_public_capture_yes):\n    _public_found = string_literals(['cat'], 'a cat is here')\nwith _public_contextlib.redirect_stdout(_public_capture_no):\n    _public_absent = string_literals(['cat'], 'a dog is here')\nassert (_public_found, _public_capture_yes.getvalue()) != (_public_absent, _public_capture_no.getvalue()), 'Literal search must distinguish match vs no match'\n"
+    },
+    "MBPP/200": {
+      "method": "direct_oracle",
+      "note": "Indices of all tied maxima; zero-based positions.",
+      "tests": "assert list(position_max([3, 8, 1, 8, 5])) == [1, 3], 'Return both zero-based positions of tied maxima'\nassert list(position_max([9])) == [0], 'One-element list has maximum at position zero'\n"
+    },
+    "MBPP/209": {
+      "method": "state_invariant",
+      "note": "The prompt does not specify return value. Check the new heap contents after replacement, not return representation.",
+      "tests": "import heapq as _public_heapq\n_public_heap = [2, 5, 7, 9]\n_public_heapq.heapify(_public_heap)\nheap_replace(_public_heap, 4)\nassert sorted(_public_heap) == [4, 5, 7, 9], 'Replace smallest element 2 with new element 4 in the given heap'\nassert all(_public_heap[(i - 1) // 2] <= _public_heap[i] for i in range(1, len(_public_heap))), 'The resulting list must remain a min-heap'\n"
+    },
+    "MBPP/212": {
+      "method": "direct_oracle",
+      "note": "Sum of k**4 over natural numbers from 1 through n.",
+      "tests": "assert fourth_Power_Sum(1) == 1, 'First natural number to fourth power is 1'\nassert fourth_Power_Sum(3) == 98, '1+16+81 equals 98'\nassert fourth_Power_Sum(4) == 354, '1+16+81+256 equals 354'\n"
+    },
+    "MBPP/228": {
+      "method": "metamorphic_weak",
+      "note": "Prompt says bits unset, function name says bits set. Avoid assuming which polarity is intended; check all-zero vs all-one range and invariance to bits outside queried range.",
+      "tests": "_public_all_zero = all_Bits_Set_In_The_Given_Range(0, 1, 3)\n_public_all_one = all_Bits_Set_In_The_Given_Range(255, 1, 3)\nassert isinstance(_public_all_zero, (bool, int)) and isinstance(_public_all_one, (bool, int)), 'Expected a boolean-like range check'\nassert bool(_public_all_zero) != bool(_public_all_one), 'All-zero and all-one ranges must have opposite results'\nassert all_Bits_Set_In_The_Given_Range(0, 1, 3) == all_Bits_Set_In_The_Given_Range(1024, 1, 3), 'Bits far outside the selected range must not matter'\nassert all_Bits_Set_In_The_Given_Range(255, 1, 3) == all_Bits_Set_In_The_Given_Range(1279, 1, 3), 'Bits far outside the selected range must not matter'\n"
+    },
+    "MBPP/236": {
+      "method": "direct_oracle_minimal",
+      "note": "Basic unambiguous geometry: one equal-sized triangle fits, and none can fit if candidate is larger.",
+      "tests": "assert No_of_Triangle(5, 5) == 1, 'One equal-sized triangle fits itself'\nassert No_of_Triangle(3, 5) == 0, 'A triangle of side 5 cannot fit into a triangle of side 3'\n"
+    },
+    "MBPP/249": {
+      "method": "direct_oracle",
+      "note": "Use unique-valued inputs to avoid ambiguity about duplicate-handling and output ordering.",
+      "tests": "assert set(intersection_array([1, 2, 4], [4, 5, 2])) == {2, 4}, 'Return values present in both arrays'\nassert set(intersection_array([1, 2], [3, 4])) == set(), 'Disjoint arrays have no intersection'\n"
+    },
+    "MBPP/258": {
+      "method": "direct_oracle",
+      "note": "Count odd elements including negatives.",
+      "tests": "assert count_odd([2, 5, 7, 8]) == 2, 'Only 5 and 7 are odd'\nassert count_odd([]) == 0, 'Empty list has no odd elements'\nassert count_odd([-3, -2, -1]) == 2, 'Negative odd integers count too'\n"
+    },
+    "MBPP/314": {
+      "method": "direct_oracle_minimal",
+      "note": "Use nonambiguous 2x1 and two nonadjacent nonzero columns; avoid diagonal-neighbor ambiguity in general 2xn grids.",
+      "tests": "assert max_sum_rectangular_grid([[7], [11]], 1) == 11, 'From one column choose the larger entry'\nassert max_sum_rectangular_grid([[5, 0, 4], [0, 0, 0]], 3) == 9, 'Nonzero entries in nonadjacent columns can be chosen together'\nassert max_sum_rectangular_grid([[0, 0], [0, 0]], 2) == 0, 'All-zero grid has maximum sum zero'\n"
+    },
+    "MBPP/320": {
+      "method": "direct_oracle",
+      "note": "Square of sum minus sum of squares.",
+      "tests": "assert sum_difference(1) == 0, 'Single term has no difference'\nassert sum_difference(3) == 22, '(1+2+3)**2 - (1+4+9) equals 22'\nassert sum_difference(5) == 170, '15**2 - (1+4+9+16+25) equals 170'\n"
+    }
+  }
+}

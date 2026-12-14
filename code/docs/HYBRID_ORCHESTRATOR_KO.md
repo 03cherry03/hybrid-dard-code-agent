@@ -1,5 +1,7 @@
 # HybridDARD Orchestrator — 구현 및 실행 가이드
 
+> 최종 통합본의 시작 안내는 상위 `../../README.md`입니다. 이 문서의 공통 CLI 예시는 `hybrid-dard-workspace/code/` 안에서 실행합니다.
+
 > **새로 추가한 기능:** 기존 `models.py`의 `create_backend`/`generate`와 `evaluation.py`의 공개 테스트/최종 테스트를 연결해 **DARD 생성 → 공개 피드백 기반 수정 → AR fallback → 봉인된 최종 채점**을 자동화한다.
 >
 > **구현 범위:** 함수 단위 Python·C++·JavaScript·Rust 코드 생성/수정 에이전트의 MVP. 원래 제안했던 저장소 탐색, 다중 파일 변경, AR planner/reviewer까지 완성한 것은 **아니다**.

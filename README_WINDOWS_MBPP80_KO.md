@@ -1,5 +1,8 @@
 # HybridDARD: MBPP 80개 유형별 AR vs DARD 실험
 
+최종 통합 ZIP에 코드와 선정 목록이 함께 포함되어 있습니다. 먼저
+[README.md](README.md)의 설치 안내를 확인하세요. 이전 패치를 추가로 적용할 필요는 없습니다.
+
 ## 핵심
 
 기존 실험에 사용한 MBPP 12문제는 **전부 제외**했습니다. 프로젝트에 이미 포함된 미사용 MBPP 106문제 중 80개를 골라, 7개 기술 범주에 걸쳐 **AR Only와 DARD Only를 먼저 비교**합니다.
@@ -28,11 +31,11 @@
 
 ## PowerShell 실행 (한 줄씩)
 
-이미 설치되어 있는 `hybrid-dard-workspace` 폴더 기준입니다. ***이전 v3 결과는 덮어쓰지 않습니다.***
+압축을 푼 `hybrid-dard-workspace` 폴더에서 PowerShell을 여세요. 처음 실행한다면
+[README.md](README.md)에 따라 `setup_windows_5060ti.cmd`로 환경을 준비한 뒤 실행합니다.
+***이전 v3 결과는 덮어쓰지 않습니다.***
 
 ```powershell
-cd "C:\Users\03che\Downloads\HybridDARD_Windows_5060Ti_16GB_full\hybrid-dard-workspace"
-Expand-Archive -Path "$HOME\Downloads\HybridDARD_Windows_5060Ti_MBPP80_TypeStudy_patch.zip" -DestinationPath . -Force
 .\run_windows_5060ti_mbpp80.cmd --dry-run
 ```
 

@@ -1,13 +1,33 @@
-
-# Runtime data and results; keep README and placeholders
+# Keep small versioned inputs used by the bundled entry points.
 /data/*
 !/data/README.md
+!/data/demo/
+!/data/frozen/
+!/data/public_tests/
+!/data/mbpp80/
+!/data/models/
+/data/models/*
+!/data/models/.gitkeep
+!/data/models/ce-only-r32-1200-v1/
+/data/models/ce-only-r32-1200-v1/*
+!/data/models/ce-only-r32-1200-v1/adapter/
+/data/models/ce-only-r32-1200-v1/adapter/*
+!/data/models/ce-only-r32-1200-v1/adapter/adapter_config.json
+!/data/models/ce-only-r32-1200-v1/adapter/adapter_model.safetensors
+
+# Runtime downloads, environments and results are not source files.
 /out/*
 !/out/README.md
 **/__pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
 
 # Python virtual environments
 .venv/
 venv/
 .venv_*/
+.env
+.env.*
+!.env.example
+Thumbs.db
+.DS_Store

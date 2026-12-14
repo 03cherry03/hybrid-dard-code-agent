@@ -1,0 +1,11 @@
+# Preserve checksum-verified datasets and historical artifact bytes on Windows.
+/data/** -text
+/code/artifacts/** -text
+
+# Shell entry points must remain LF when checked out on Windows.
+*.sh text eol=lf
+*.sbatch text eol=lf
+
+# Git LFS pointers in the distribution, not embedded model weights.
+/data/models/ce-only-r32-1200-v1/adapter/adapter_model.safetensors filter=lfs diff=lfs merge=lfs -text
+/code/artifacts/ce-only-r32-1200-v1/adapter/adapter_model.safetensors filter=lfs diff=lfs merge=lfs -text

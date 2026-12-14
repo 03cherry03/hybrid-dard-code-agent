@@ -1,0 +1,8 @@
+﻿primary_category,count_all80,count_first50,val_in80,heldout_in80
+number_bits,12,8,3,9
+arith_geometry,13,7,11,2
+strings_regex,14,7,10,4
+lists_sequences,12,7,6,6
+structured_data,10,7,5,5
+sorting_counting_lambda,10,7,5,5
+combinatorial_dp,9,7,7,2

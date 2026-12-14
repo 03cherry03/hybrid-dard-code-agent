@@ -2,7 +2,7 @@
 # Unified H100 x4 experiment: Orchestrator + real final-test pass rate + DARD profiling.
 #
 # Expected layout:
-#   /home/sujin/psj/hybrid-dard-workspace/
+#   /path/to/hybrid-dard-workspace/
 #   |-- code/scripts/run_hybrid_orchestrator.py
 #   |-- code/artifacts/ce-only-r32-1200-v1/{data,adapter}/
 #   |-- data/{envs,cache,datasets,work}/
@@ -10,7 +10,7 @@
 #   `-- run_hybrid_profile_grade_h100_4gpu.sbatch
 #
 # Submit from workspace root:
-#   cd /home/sujin/psj/hybrid-dard-workspace
+#   cd /path/to/hybrid-dard-workspace
 #   sbatch --export=ALL run_hybrid_profile_grade_h100_4gpu.sbatch
 #
 # Smoke (default): 3 validation cases per language, five modes, plus one

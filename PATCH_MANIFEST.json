@@ -1,0 +1,230 @@
+{
+  "patch": "orchestrator_v3_to_final_patch",
+  "prepared_date_kst": "2026-12-14",
+  "baseline_archive": {
+    "filename": "hybrid-dard-code-agent-orchestrator_v3 (1).zip",
+    "sha256": "902aae05f5bbd12d79947f0fdbf6d2847cd9ff0c88e07a09107fe3716f4e7884"
+  },
+  "target_archive": {
+    "filename": "hybrid-dard-code-agent-orchestrator_final.zip",
+    "sha256": "b54b6a0deb0552b92827698b94fc327a1138a2762817ee6bd3f86997328e8d59"
+  },
+  "apply_at": "Existing repository directory containing code/ and data/; overlay without extra parent folder.",
+  "live_github_branch_checked": false,
+  "added": [
+    ".gitattributes",
+    "PACKAGE_MANIFEST.json",
+    "README.md",
+    "VALIDATION_REPORT_KO.md",
+    "code/tests/__init__.py",
+    "data/cache/.gitkeep",
+    "data/datasets/.gitkeep",
+    "data/demo/windows_5060ti_demo_tasks.jsonl",
+    "data/envs/.gitkeep",
+    "data/frozen/ce-only-r32-1200-v1/holdout_tasks.jsonl",
+    "data/frozen/ce-only-r32-1200-v1/validation_tasks.jsonl",
+    "data/mbpp80/MBPP80_problem_list.csv",
+    "data/mbpp80/MBPP80_type_inventory.csv",
+    "data/mbpp80/catalog.json",
+    "data/models/.gitkeep",
+    "data/models/ce-only-r32-1200-v1/adapter/adapter_config.json",
+    "data/models/ce-only-r32-1200-v1/adapter/adapter_model.safetensors",
+    "data/public_tests/windows_mbpp12_public_v2.json",
+    "data/work/tmp/.gitkeep",
+    "out/README.md"
+  ],
+  "modified": [
+    ".gitignore",
+    "README_ORCHESTRATION_V3.md",
+    "README_PUBLIC_TESTS_MBPP12.txt",
+    "README_UNCERTAINTY_ROUTING_KO.txt",
+    "README_WINDOWS_12x5.txt",
+    "README_WINDOWS_5060TI_KO.md",
+    "README_WINDOWS_MBPP80_KO.md",
+    "RUN_KO.md",
+    "V3_CHANGELOG.txt",
+    "code/docs/HYBRID_ORCHESTRATOR_KO.md",
+    "code/scripts/run_windows_5060ti.py",
+    "data/README.md",
+    "run_dard_profile_h100_4gpu.sbatch",
+    "run_hybrid_profile_grade_h100_4gpu.sbatch"
+  ],
+  "not_deleted_automatically": [
+    "diagnostics.zip"
+  ],
+  "files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 502,
+      "sha256": "1e8d707422af355e3ddb8a2d3a4f50b80dc31005b99c722989b211a208c98843"
+    },
+    {
+      "path": ".gitignore",
+      "size_bytes": 724,
+      "sha256": "964729c1e1075c99aa77a16da0df6797438204b7447310f1164b87d61e3ca973"
+    },
+    {
+      "path": "PACKAGE_MANIFEST.json",
+      "size_bytes": 41771,
+      "sha256": "176b665f8f042e8fc7e8cea8bde4a7c81cc0407adb91bbcc3e3ef3cb136660d2"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 6945,
+      "sha256": "f39e9d0a48ece870293b01774b94460b6b90766e7f658b510cf7e7f93708fe25"
+    },
+    {
+      "path": "README_ORCHESTRATION_V3.md",
+      "size_bytes": 4769,
+      "sha256": "11bcc57ff1a0c6a00a631987e82ae548ea097c724987f60ad04a1429bd503a79"
+    },
+    {
+      "path": "README_PUBLIC_TESTS_MBPP12.txt",
+      "size_bytes": 3645,
+      "sha256": "e1711b0c83c3988a919395fb68f92dc1c92c7423656e21c2c425932fcb2645d1"
+    },
+    {
+      "path": "README_UNCERTAINTY_ROUTING_KO.txt",
+      "size_bytes": 5461,
+      "sha256": "3e4d480e334693554b5bbc92d8e3b4a03813eb437a15269a9b60ad9b7559fa4a"
+    },
+    {
+      "path": "README_WINDOWS_12x5.txt",
+      "size_bytes": 2133,
+      "sha256": "717d62b75380f130790612ca956685a076e46f16b963be038285a81979c8f7c4"
+    },
+    {
+      "path": "README_WINDOWS_5060TI_KO.md",
+      "size_bytes": 4977,
+      "sha256": "4799596934b98b19f4bf6c7d49315d90bc9932bbff1cf8184c86ef8fff1c0615"
+    },
+    {
+      "path": "README_WINDOWS_MBPP80_KO.md",
+      "size_bytes": 6927,
+      "sha256": "0d5747127882e6621b406cbab8e43399d2469ecc7b2c8f7c27544f24672ef0e4"
+    },
+    {
+      "path": "RUN_KO.md",
+      "size_bytes": 11087,
+      "sha256": "c15869083a7a2f3f222c9519ca5f2e4b1dbe408283c37d9918cb0d7d86c47e8a"
+    },
+    {
+      "path": "V3_CHANGELOG.txt",
+      "size_bytes": 770,
+      "sha256": "1e02dbc0ac355ff2d55597ae5f408b7028530b220760830076581575b20f73a9"
+    },
+    {
+      "path": "VALIDATION_REPORT_KO.md",
+      "size_bytes": 4972,
+      "sha256": "e9fe53be4f4c2f325412fb263f59881a82fedecb815be29ba141e147fc3bbca8"
+    },
+    {
+      "path": "code/docs/HYBRID_ORCHESTRATOR_KO.md",
+      "size_bytes": 10298,
+      "sha256": "eb5c2e9ddc327de5749e7ca8b54a75356eecaf5577fe7f7e3bb54dd296346d7c"
+    },
+    {
+      "path": "code/scripts/run_windows_5060ti.py",
+      "size_bytes": 6893,
+      "sha256": "e58f7574fa62c65de50349e20fbcffe096b1ac544a68beeff6ecd9b9eae945c2"
+    },
+    {
+      "path": "code/tests/__init__.py",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/README.md",
+      "size_bytes": 1893,
+      "sha256": "54099445cb5a94e29ab0d32bb537ba99b75a1f3d6a7eb51b47f394b80c303e31"
+    },
+    {
+      "path": "data/cache/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/datasets/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/demo/windows_5060ti_demo_tasks.jsonl",
+      "size_bytes": 1172,
+      "sha256": "61665a96d23481ec2d376bb5283d783009347a94a56ef9ee5c1a7c49339612ba"
+    },
+    {
+      "path": "data/envs/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/frozen/ce-only-r32-1200-v1/holdout_tasks.jsonl",
+      "size_bytes": 379183,
+      "sha256": "56f5b21b0a04f5894c58a5cd66b8d82b80968ea3c68f9cc046f74b0113b544b4"
+    },
+    {
+      "path": "data/frozen/ce-only-r32-1200-v1/validation_tasks.jsonl",
+      "size_bytes": 356677,
+      "sha256": "f97432bb495d3670e4fddfaa3a132a3badb9f714e1e916421e0dac63ef8843ca"
+    },
+    {
+      "path": "data/mbpp80/MBPP80_problem_list.csv",
+      "size_bytes": 27676,
+      "sha256": "504102745cedf82bb9b6be1ca8f2c3a25a032ddc05451dcec99aff2233a1678c"
+    },
+    {
+      "path": "data/mbpp80/MBPP80_type_inventory.csv",
+      "size_bytes": 254,
+      "sha256": "f5a7e2ea7ab81429d427a88fec9bb648e43787cc30ab505e61a7580200868bdf"
+    },
+    {
+      "path": "data/mbpp80/catalog.json",
+      "size_bytes": 65838,
+      "sha256": "d2c05e8521af841a90ac9e34c3f25814cb8f62253db68b6b5be7f84a726f5ca5"
+    },
+    {
+      "path": "data/models/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "data/models/ce-only-r32-1200-v1/adapter/adapter_config.json",
+      "size_bytes": 1057,
+      "sha256": "a50049c3579d78e5b50c80a37f0e92f86b4af0ff061b5eadfee5621fc73727bf"
+    },
+    {
+      "path": "data/models/ce-only-r32-1200-v1/adapter/adapter_model.safetensors",
+      "size_bytes": 134,
+      "sha256": "73f68e7b37a8eb8f28f1ca5ff1021b0bdd60e198d63cd5d65c3822928edfcf78"
+    },
+    {
+      "path": "data/public_tests/windows_mbpp12_public_v2.json",
+      "size_bytes": 7233,
+      "sha256": "03bd485b2f4f41fbb3e443a9a068c7e0dff7c72f8cbb470913c3e74fa5a0428e"
+    },
+    {
+      "path": "data/work/tmp/.gitkeep",
+      "size_bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "out/README.md",
+      "size_bytes": 460,
+      "sha256": "81ebef30290373cb27522a75deba1d5bf1ffac4b0d12f41db91b4b35b937901d"
+    },
+    {
+      "path": "run_dard_profile_h100_4gpu.sbatch",
+      "size_bytes": 13492,
+      "sha256": "9fa54e59d3a98a485e95c0d450f5580479908382bb6683930ebb0bb0a7b9d370"
+    },
+    {
+      "path": "run_hybrid_profile_grade_h100_4gpu.sbatch",
+      "size_bytes": 13492,
+      "sha256": "9fa54e59d3a98a485e95c0d450f5580479908382bb6683930ebb0bb0a7b9d370"
+    }
+  ],
+  "preserve_existing_runtime_assets": [
+    "data/models/ce-only-r32-1200-v1/adapter/adapter_model.safetensors when it contains real weights rather than a Git LFS pointer"
+  ]
+}

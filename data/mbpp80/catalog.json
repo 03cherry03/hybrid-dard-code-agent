@@ -1,0 +1,1332 @@
+{
+  "schema_version": 1,
+  "study_name": "HybridDARD_Windows_MBPP80_AR_vs_DARD",
+  "purpose": "Exploratory type-stratified AR vs DARD comparison; 12-case development tasks excluded",
+  "category_status": "manually curated heuristic topical tags; not objective difficulty labels",
+  "task_count": 80,
+  "excluded_prior_12": [
+    "MBPP/151",
+    "MBPP/176",
+    "MBPP/178",
+    "MBPP/200",
+    "MBPP/209",
+    "MBPP/212",
+    "MBPP/228",
+    "MBPP/236",
+    "MBPP/249",
+    "MBPP/258",
+    "MBPP/314",
+    "MBPP/320"
+  ],
+  "remaining_unselected_bundle_holdout": 26,
+  "source_sha256_by_split": {
+    "validation": "f97432bb495d3670e4fddfaa3a132a3badb9f714e1e916421e0dac63ef8843ca",
+    "holdout": "56f5b21b0a04f5894c58a5cd66b8d82b80968ea3c68f9cc046f74b0113b544b4"
+  },
+  "primary_category_counts": {
+    "number_bits": 12,
+    "arith_geometry": 13,
+    "strings_regex": 14,
+    "lists_sequences": 12,
+    "structured_data": 10,
+    "sorting_counting_lambda": 10,
+    "combinatorial_dp": 9
+  },
+  "dataset_provenance": "Bundled ce-only-r32-1200-v1 frozen MBPP legacy_assert records (a mixture of canonical MBPP official splits, NOT the official test split).",
+  "reference_url": "https://github.com/google-research/google-research/tree/master/mbpp",
+  "disclosure": "No public functional tests. Syntax-only feedback; baseline ar_only/dard_only only. Sealed tests are used after generation to grade, never for routing.",
+  "tasks": [
+    {
+      "task_id": "MBPP/387",
+      "number": 387,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "bitwise"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "even_or_odd",
+      "prompt_summary": "Write a python function to check whether the hexadecimal number is even or odd.",
+      "prompt_full": "Write a python function to check whether the hexadecimal number is even or odd.\n\nRequired Python API (replace pass with your implementation):\ndef even_or_odd(N):\n    pass",
+      "task_record_sha256": "5683547c5f8ce0f95681b279774d0239437cbda6232be702949a1e1a111d80dd",
+      "sealed_test_sha256": "e5fd6c32e8adb4a0df1e9449147c7968f319ad83bf8edf17e9170dfb082b603d",
+      "index": 1
+    },
+    {
+      "task_id": "MBPP/848",
+      "number": 848,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "geometry"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "area_trapezium",
+      "prompt_summary": "Write a function to find the area of a trapezium.",
+      "prompt_full": "Write a function to find the area of a trapezium.\n\nRequired Python API (replace pass with your implementation):\ndef area_trapezium(base1, base2, height):\n    pass",
+      "task_record_sha256": "7ebebc66dcf1df7251d53193d8754328e09eb1e30a6374b1a6d8e797f0bd4d30",
+      "sealed_test_sha256": "38036f81d97af4abbd937d585d8d4f8f96e428ebafb5dde8459c1830b68396ee",
+      "index": 2
+    },
+    {
+      "task_id": "MBPP/913",
+      "number": 913,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "end_num",
+      "prompt_summary": "Write a function to check for a number at the end of a string.",
+      "prompt_full": "Write a function to check for a number at the end of a string.\n\nRequired Python API (replace pass with your implementation):\ndef end_num(string):\n    pass",
+      "task_record_sha256": "6e8db74316198d2e19ac7a1e2875c88647732c6f990238320ff59f50d06d87cb",
+      "sealed_test_sha256": "eef48539f91290142fc922bbfa5d4c37d375d51f07684f68338052ba42c3ee82",
+      "index": 3
+    },
+    {
+      "task_id": "MBPP/670",
+      "number": 670,
+      "source_split": "validation",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "decreasing_trend",
+      "prompt_summary": "Write a python function to check whether a sequence of numbers has a decreasing trend or not.",
+      "prompt_full": "Write a python function to check whether a sequence of numbers has a decreasing trend or not.\n\nRequired Python API (replace pass with your implementation):\ndef decreasing_trend(nums):\n    pass",
+      "task_record_sha256": "b6c016f574c564bd7b02502b168ad2557745bc88eacfa781e4322c004d972f07",
+      "sealed_test_sha256": "4172bd41a4c2e3c64037ffc6a30eede2c81912d151c490345a9076ba7b0384d4",
+      "index": 4
+    },
+    {
+      "task_id": "MBPP/642",
+      "number": 642,
+      "source_split": "holdout",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "remove_similar_row",
+      "prompt_summary": "Write a function to remove similar rows from the given tuple matrix.",
+      "prompt_full": "Write a function to remove similar rows from the given tuple matrix.\n\nRequired Python API (replace pass with your implementation):\ndef remove_similar_row(test_list):\n    pass",
+      "task_record_sha256": "dc899803f433716f5ae3ffb5f2b8c6f7ec65858ecbde34958ae55c2f48540e51",
+      "sealed_test_sha256": "620f16b3c8c787abe3235ebfdd6ae04b722b61e80b08630974e16955bce89235",
+      "index": 5
+    },
+    {
+      "task_id": "MBPP/939",
+      "number": 939,
+      "source_split": "holdout",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "sorting"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "sorted_models",
+      "prompt_summary": "Write a function to sort a list of dictionaries using lambda function.",
+      "prompt_full": "Write a function to sort a list of dictionaries using lambda function.\n\nRequired Python API (replace pass with your implementation):\ndef sorted_models(models):\n    pass",
+      "task_record_sha256": "c5ec3195f8c6f97b524d4927a19773c78f88c9c17fbf1d470281bb420ef11854",
+      "sealed_test_sha256": "56b0ce51aee80c21da670fada01ee648641b95d69b4a6dfc00c92c80fe44241f",
+      "index": 6
+    },
+    {
+      "task_id": "MBPP/923",
+      "number": 923,
+      "source_split": "validation",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "super_seq",
+      "prompt_summary": "Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.",
+      "prompt_full": "Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.\n\nRequired Python API (replace pass with your implementation):\ndef super_seq(X, Y, m, n):\n    pass",
+      "task_record_sha256": "670c942c82388439a85351ba181f9328fb3f5660330563ad2747787a58733b0f",
+      "sealed_test_sha256": "56a43b01146c958ea1ef9ba8d7c3c5e2a768b58683e4e45cfd27bed406230376",
+      "index": 7
+    },
+    {
+      "task_id": "MBPP/155",
+      "number": 155,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "bitwise"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "even_bit_toggle_number",
+      "prompt_summary": "Write a python function to toggle all even bits of a given number.",
+      "prompt_full": "Write a python function to toggle all even bits of a given number.\n\nRequired Python API (replace pass with your implementation):\ndef even_bit_toggle_number(n):\n    pass",
+      "task_record_sha256": "1e25a84976e63590ca23de657e0764141df655ccc946347f738ad7a363199511",
+      "sealed_test_sha256": "c5c44b0eb616fa144b067e28720e8c6a165cd710b917f8ff21978e740d292fc7",
+      "index": 8
+    },
+    {
+      "task_id": "MBPP/52",
+      "number": 52,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "geometry"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "parallelogram_area",
+      "prompt_summary": "Write a function to caluclate area of a parallelogram.",
+      "prompt_full": "Write a function to caluclate area of a parallelogram.\n\nRequired Python API (replace pass with your implementation):\ndef parallelogram_area(b, h):\n    pass",
+      "task_record_sha256": "ce14713ebc12449477ceb20e9177c0553b7074ac99b886ad8575c535c8418a7b",
+      "sealed_test_sha256": "53590b33dba956a615ca0de13135d16bb3f7d758ef4f4d49ac05bdb2ffea8775",
+      "index": 9
+    },
+    {
+      "task_id": "MBPP/964",
+      "number": 964,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "text_parsing"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "word_len",
+      "prompt_summary": "Write a python function to check whether the length of the word is even or not.",
+      "prompt_full": "Write a python function to check whether the length of the word is even or not.\n\nRequired Python API (replace pass with your implementation):\ndef word_len(s):\n    pass",
+      "task_record_sha256": "011a4138a45a108100504e6996d95c1f794f13cffc3f9d1ea16e5d75a03683fe",
+      "sealed_test_sha256": "7d312af9d480e37f6ad82a808c7c506b0788def1cbb068b53f1b6b647ceafd34",
+      "index": 10
+    },
+    {
+      "task_id": "MBPP/503",
+      "number": 503,
+      "source_split": "holdout",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "add_consecutive_nums",
+      "prompt_summary": "Write a function to add consecutive numbers of a given list.",
+      "prompt_full": "Write a function to add consecutive numbers of a given list.\n\nRequired Python API (replace pass with your implementation):\ndef add_consecutive_nums(nums):\n    pass",
+      "task_record_sha256": "7d5726627bc4a359febbda419b1564b80c57103cc9ac3320a2808dccd7184e3a",
+      "sealed_test_sha256": "fd1291b89d2cee6b7123fa207c53fd88467ad1ca197d631bbf44c4c503fe85d6",
+      "index": 11
+    },
+    {
+      "task_id": "MBPP/779",
+      "number": 779,
+      "source_split": "holdout",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "unique_sublists",
+      "prompt_summary": "Write a function to count the number of unique lists within a list.",
+      "prompt_full": "Write a function to count the number of unique lists within a list.\n\nRequired Python API (replace pass with your implementation):\ndef unique_sublists(list1):\n    pass",
+      "task_record_sha256": "b4157d0d5646c33479cf2557c6b3ee09aff132d97a1e4a1815eb48bdc4367ae7",
+      "sealed_test_sha256": "4b7494c61a2bed80988a99dbfe8e6b2d9452cce31b4fa0dc75937d992d597637",
+      "index": 12
+    },
+    {
+      "task_id": "MBPP/37",
+      "number": 37,
+      "source_split": "holdout",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "sorting"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "sort_mixed_list",
+      "prompt_summary": "Write a function to sort a given mixed list of integers and strings.",
+      "prompt_full": "Write a function to sort a given mixed list of integers and strings.\n\nRequired Python API (replace pass with your implementation):\ndef sort_mixed_list(mixed_list):\n    pass",
+      "task_record_sha256": "972763ebc08631c73aa48a82bbb331deab9de723f4c86d6b9784a2ef49d494b8",
+      "sealed_test_sha256": "f0452bd55ba35e58a693d767b8b5ff838f626639c0aad2ad9a172d968f88f388",
+      "index": 13
+    },
+    {
+      "task_id": "MBPP/60",
+      "number": 60,
+      "source_split": "holdout",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "max_len_sub",
+      "prompt_summary": "Write a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.",
+      "prompt_full": "Write a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.\n\nRequired Python API (replace pass with your implementation):\ndef max_len_sub(arr, n):\n    pass",
+      "task_record_sha256": "46f5013b3456f72a94307e02cfddf6cea1f1fa14a7363b5119d988f0f9b5a422",
+      "sealed_test_sha256": "b284097892f8d87c6bc3eb93b58039d73c270c32c48527dee73548a59283df51",
+      "index": 14
+    },
+    {
+      "task_id": "MBPP/498",
+      "number": 498,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "number_theory"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "gcd",
+      "prompt_summary": "Write a python function to find gcd of two positive integers.",
+      "prompt_full": "Write a python function to find gcd of two positive integers.\n\nRequired Python API (replace pass with your implementation):\ndef gcd(x, y):\n    pass",
+      "task_record_sha256": "e92913a7dd7fe7d39aac52393816145fc08a0069e107bb7222abd4628ab76817",
+      "sealed_test_sha256": "e3960b4cc1ab91b155181f2be072df76775acfbbdc4d4da2e93e1669ce4d365a",
+      "index": 15
+    },
+    {
+      "task_id": "MBPP/789",
+      "number": 789,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "geometry"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "perimeter_polygon",
+      "prompt_summary": "Write a function to calculate the perimeter of a regular polygon.",
+      "prompt_full": "Write a function to calculate the perimeter of a regular polygon.\n\nRequired Python API (replace pass with your implementation):\ndef perimeter_polygon(s, l):\n    pass",
+      "task_record_sha256": "d2bd589c1614c283cd7eccfb9942b164bad2650459c74e32a6cfd8180956043b",
+      "sealed_test_sha256": "d0c40cd8d5d5c7813d7080fdd75bf2129bc34ee4717d225139402f73cef9ff8b",
+      "index": 16
+    },
+    {
+      "task_id": "MBPP/495",
+      "number": 495,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "remove_lowercase",
+      "prompt_summary": "Write a function to remove lowercase substrings from a given string by using regex.",
+      "prompt_full": "Write a function to remove lowercase substrings from a given string by using regex.\n\nRequired Python API (replace pass with your implementation):\ndef remove_lowercase(str1):\n    pass",
+      "task_record_sha256": "35735a3c84ae5503bd13ee42e4cce1c313d17e31c19c8d72061292cfd2c92865",
+      "sealed_test_sha256": "bacfe6210f890e4fb07610e9809a1013980e610742e3f2090c57d5efe9aec8a5",
+      "index": 17
+    },
+    {
+      "task_id": "MBPP/844",
+      "number": 844,
+      "source_split": "validation",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "get_Number",
+      "prompt_summary": "Write a python function to find the kth element in an array containing odd elements first and then even elements.",
+      "prompt_full": "Write a python function to find the kth element in an array containing odd elements first and then even elements.\n\nRequired Python API (replace pass with your implementation):\ndef get_Number(n, k):\n    pass",
+      "task_record_sha256": "de706eca832dd16f6e60a18606394afbd942cceab4769288029ad4244051dfa8",
+      "sealed_test_sha256": "0fc423fd3bace33fcec6aa5533c9710e201a1aece99f37233aa1dd40f8e9b803",
+      "index": 18
+    },
+    {
+      "task_id": "MBPP/694",
+      "number": 694,
+      "source_split": "holdout",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "extract_unique",
+      "prompt_summary": "Write a function to extract unique values from the given dictionary values.",
+      "prompt_full": "Write a function to extract unique values from the given dictionary values.\n\nRequired Python API (replace pass with your implementation):\ndef extract_unique(test_dict):\n    pass",
+      "task_record_sha256": "fbdcbad028d99c2133c7d38e2503e8f5930d020d87eba0ff15104069b9d3318b",
+      "sealed_test_sha256": "524aa74e019f1acd1f67e8cc68b7a18ed36df8d62b6aece9a246e4215518bd44",
+      "index": 19
+    },
+    {
+      "task_id": "MBPP/861",
+      "number": 861,
+      "source_split": "holdout",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "lambda"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "anagram_lambda",
+      "prompt_summary": "Write a function to find all anagrams of a string in a given list of strings using lambda function.",
+      "prompt_full": "Write a function to find all anagrams of a string in a given list of strings using lambda function.\n\nRequired Python API (replace pass with your implementation):\ndef anagram_lambda(texts, str):\n    pass",
+      "task_record_sha256": "10c9188b8e2809deff4529de73d5ff925de16b7525907ea606ff032eee280747",
+      "sealed_test_sha256": "42e02f6a46461409ab14710ee68b3e2596d1b0b759d7d6179818a5117db2ccab",
+      "index": 20
+    },
+    {
+      "task_id": "MBPP/416",
+      "number": 416,
+      "source_split": "holdout",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "breakSum",
+      "prompt_summary": "Write a function to find the maximum sum we can make by dividing number in three parts recursively and summing them up together for the given number.",
+      "prompt_full": "Write a function to find the maximum sum we can make by dividing number in three parts recursively and summing them up together for the given number.\n\nRequired Python API (replace pass with your implementation):\ndef breakSum(n):\n    pass",
+      "task_record_sha256": "0cdd7291579049960f8404a64431dcf9e19264920acf14a96f8835edb5e04e4a",
+      "sealed_test_sha256": "5ae43b11c584a1b370f38aab75d962986f55b7418556f3abe2c803d0239caaf3",
+      "index": 21
+    },
+    {
+      "task_id": "MBPP/957",
+      "number": 957,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "bitwise"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "get_First_Set_Bit_Pos",
+      "prompt_summary": "Write a python function to get the position of rightmost set bit.",
+      "prompt_full": "Write a python function to get the position of rightmost set bit.\n\nRequired Python API (replace pass with your implementation):\ndef get_First_Set_Bit_Pos(n):\n    pass",
+      "task_record_sha256": "f3525b8283212d7c084f6f0852fda32c94fa30366c4ec0d83a0688490fe1f4fe",
+      "sealed_test_sha256": "07c0a31acae55cadea25de08c8380c926301229ce24d0d1130202c785df7d868",
+      "index": 22
+    },
+    {
+      "task_id": "MBPP/837",
+      "number": 837,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "series_math"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "cube_Sum",
+      "prompt_summary": "Write a python function to find the cube sum of first n odd natural numbers.",
+      "prompt_full": "Write a python function to find the cube sum of first n odd natural numbers.\n\nRequired Python API (replace pass with your implementation):\ndef cube_Sum(n):\n    pass",
+      "task_record_sha256": "20ffcdcf322782900ac51a988ac513cbd7f97710ed807ffdbec4f2754bf1a3e0",
+      "sealed_test_sha256": "bac7d9f2541d8f41e8b7b50cb60ff65e3b9f488b25ece2af13deec70a450a95e",
+      "index": 23
+    },
+    {
+      "task_id": "MBPP/546",
+      "number": 546,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "last_occurence_char",
+      "prompt_summary": "Write a function to find the last occurrence of a character in a string.",
+      "prompt_full": "Write a function to find the last occurrence of a character in a string.\n\nRequired Python API (replace pass with your implementation):\ndef last_occurence_char(string, char):\n    pass",
+      "task_record_sha256": "a8c33d91dcd2e2161db25f52e37712c44d4687151eba8dd1e21828db53f0629e",
+      "sealed_test_sha256": "2908f2ebf634a18c43c9620cb532877d9b78d9a576e068d13cd6bca4d90fe6c4",
+      "index": 24
+    },
+    {
+      "task_id": "MBPP/908",
+      "number": 908,
+      "source_split": "validation",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "find_fixed_point",
+      "prompt_summary": "Write a function to find the fixed point in the given array.",
+      "prompt_full": "Write a function to find the fixed point in the given array.\n\nRequired Python API (replace pass with your implementation):\ndef find_fixed_point(arr, n):\n    pass",
+      "task_record_sha256": "10d3fdf775acba8292e1803db19d07c522a3bc7dbdc885b26a480a998656b557",
+      "sealed_test_sha256": "23ca41186673f45d0e876a77ae96ad6ea88c2ecddc2b9d4521c50df76e314071",
+      "index": 25
+    },
+    {
+      "task_id": "MBPP/833",
+      "number": 833,
+      "source_split": "validation",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "get_key",
+      "prompt_summary": "Write a function to get dictionary keys as a list.",
+      "prompt_full": "Write a function to get dictionary keys as a list.\n\nRequired Python API (replace pass with your implementation):\ndef get_key(dict):\n    pass",
+      "task_record_sha256": "ecd389550794267b211c74b1b8d4a8efa3d8305f07eea2dbc2123f672beb7ee8",
+      "sealed_test_sha256": "9cbf053aab01b9783d8254583a53b01bc84b6236aba0352424df973c6d3d5f20",
+      "index": 26
+    },
+    {
+      "task_id": "MBPP/946",
+      "number": 946,
+      "source_split": "validation",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "frequency_count"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "most_common_elem",
+      "prompt_summary": "Write a function to find the most common elements and their counts of a specified text.",
+      "prompt_full": "Write a function to find the most common elements and their counts of a specified text.\n\nRequired Python API (replace pass with your implementation):\ndef most_common_elem(s, a):\n    pass",
+      "task_record_sha256": "5923e4d068603e7a01df0c07dfd4f3f795f497d01e4ba53f294ffed6708c26aa",
+      "sealed_test_sha256": "f8658e9daf042f199baf394e09c6ce0068e2d6bccf93cd9b83cbc11f000bb91f",
+      "index": 27
+    },
+    {
+      "task_id": "MBPP/510",
+      "number": 510,
+      "source_split": "validation",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "combinatorics",
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "no_of_subsequences",
+      "prompt_summary": "Write a function to find the number of subsequences having product smaller than k for the given non negative array.",
+      "prompt_full": "Write a function to find the number of subsequences having product smaller than k for the given non negative array.\n\nRequired Python API (replace pass with your implementation):\ndef no_of_subsequences(arr, k):\n    pass",
+      "task_record_sha256": "ce24a7c79ec5a9d7f546ce063571ec93bc6bec0ba283350791459f2e429d7565",
+      "sealed_test_sha256": "fe891463cc33ca5a967cdeb520a3e6e26cedb6a98541dd4bf620f6599c9ee86c",
+      "index": 28
+    },
+    {
+      "task_id": "MBPP/47",
+      "number": 47,
+      "source_split": "validation",
+      "primary_category": "number_bits",
+      "skills": [
+        "number_theory"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "compute_Last_Digit",
+      "prompt_summary": "Write a python function to find the last digit when factorial of a divides factorial of b.",
+      "prompt_full": "Write a python function to find the last digit when factorial of a divides factorial of b.\n\nRequired Python API (replace pass with your implementation):\ndef compute_Last_Digit(A, B):\n    pass",
+      "task_record_sha256": "05392cc006bfaca457e7244089032a50dda14a950d75981c6f722cdefd2dae9e",
+      "sealed_test_sha256": "bbf59a69bbdedcdd2fdac4a9fdcd4fefd34a50814588db1bd1436222dfd4c72d",
+      "index": 29
+    },
+    {
+      "task_id": "MBPP/954",
+      "number": 954,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "arith_geometry"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "profit_amount",
+      "prompt_summary": "Write a function that gives profit amount if the given amount has profit else return none.",
+      "prompt_full": "Write a function that gives profit amount if the given amount has profit else return none.\n\nRequired Python API (replace pass with your implementation):\ndef profit_amount(actual_cost, sale_amount):\n    pass",
+      "task_record_sha256": "5459446022402eecbd16f78f22f1c424407c1c0ba62a66ece3ea03cb4338a8b7",
+      "sealed_test_sha256": "b6c77847590cdf2c92a2bd1e9b1973099cccd590cd83cd174a6112eaf301aa33",
+      "index": 30
+    },
+    {
+      "task_id": "MBPP/944",
+      "number": 944,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "num_position",
+      "prompt_summary": "Write a function to separate and print the numbers and their position of a given string.",
+      "prompt_full": "Write a function to separate and print the numbers and their position of a given string.\n\nRequired Python API (replace pass with your implementation):\ndef num_position(text):\n    pass",
+      "task_record_sha256": "11cd3e6d2b8932d3cbbc893cb88f73c47ac0eca73d8351db26f5f567b0fd5f8e",
+      "sealed_test_sha256": "02bdf56a02394a16d98affcae03ac714896f1d349e596fde195c8933f5b856a0",
+      "index": 31
+    },
+    {
+      "task_id": "MBPP/898",
+      "number": 898,
+      "source_split": "validation",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "extract_elements",
+      "prompt_summary": "Write a function to extract specified number of elements from a given list, which follow each other continuously.",
+      "prompt_full": "Write a function to extract specified number of elements from a given list, which follow each other continuously.\n\nRequired Python API (replace pass with your implementation):\ndef extract_elements(numbers, n):\n    pass",
+      "task_record_sha256": "c131239a6c83914ebd13f737d66a43843a36405ba577f71263676042d3878c54",
+      "sealed_test_sha256": "5478133131edd0aa561419d1a833afac51e7fb5222e3924de9b6bde15c74f0b5",
+      "index": 32
+    },
+    {
+      "task_id": "MBPP/888",
+      "number": 888,
+      "source_split": "validation",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "substract_elements",
+      "prompt_summary": "Write a function to substract the elements of the given nested tuples.",
+      "prompt_full": "Write a function to substract the elements of the given nested tuples.\n\nRequired Python API (replace pass with your implementation):\ndef substract_elements(test_tup1, test_tup2):\n    pass",
+      "task_record_sha256": "994fd9343f818ec62deebf2ad44eae930fe2e6ad84c8b2eadae5b47ba926c0a4",
+      "sealed_test_sha256": "ca541b78132d10b26fe591f796746caad75facef979574debdc6d9cb9063a3d3",
+      "index": 33
+    },
+    {
+      "task_id": "MBPP/362",
+      "number": 362,
+      "source_split": "holdout",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "frequency_count"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "max_occurrences",
+      "prompt_summary": "Write a python function to find the item with maximum occurrences in a given list.",
+      "prompt_full": "Write a python function to find the item with maximum occurrences in a given list.\n\nRequired Python API (replace pass with your implementation):\ndef max_occurrences(nums):\n    pass",
+      "task_record_sha256": "42fb5b0b88504c4461d75c62b35b8c00fa5133a14cd46445e27a49920f1a63b1",
+      "sealed_test_sha256": "26ae498e2633ab33bc83def18c93a4588a2324226b4772e7a2049fcee486a5b6",
+      "index": 34
+    },
+    {
+      "task_id": "MBPP/348",
+      "number": 348,
+      "source_split": "validation",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "combinatorics",
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "find_ways",
+      "prompt_summary": "Write a function to count sequences of given length having non-negative prefix sums that can be generated by given values.",
+      "prompt_full": "Write a function to count sequences of given length having non-negative prefix sums that can be generated by given values.\n\nRequired Python API (replace pass with your implementation):\ndef find_ways(M):\n    pass",
+      "task_record_sha256": "36706a8deb34450b7cc2570e9cc7b956f53d9e4c6e1a5c7739c86d47958b91f0",
+      "sealed_test_sha256": "425e6f42664c77c04da363ae10f76aa99ef2e1bdd710d67dd37215a84349cf2b",
+      "index": 35
+    },
+    {
+      "task_id": "MBPP/714",
+      "number": 714,
+      "source_split": "validation",
+      "primary_category": "number_bits",
+      "skills": [
+        "number_theory"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "count_Fac",
+      "prompt_summary": "Write a python function to count the number of distinct power of prime factor of given number.",
+      "prompt_full": "Write a python function to count the number of distinct power of prime factor of given number.\n\nRequired Python API (replace pass with your implementation):\ndef count_Fac(n):\n    pass",
+      "task_record_sha256": "c7bfb67b6980a6f152f79e11a2e7daa4ac7865ca55caedab2a9136bb4a679f23",
+      "sealed_test_sha256": "5ffc5aca9f0d130c5fc66eb68994667d73dc8720390f70256639f81d5c310158",
+      "index": 36
+    },
+    {
+      "task_id": "MBPP/717",
+      "number": 717,
+      "source_split": "holdout",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "arith_geometry"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "sd_calc",
+      "prompt_summary": "Write a function to calculate the standard deviation.",
+      "prompt_full": "Write a function to calculate the standard deviation.\n\nRequired Python API (replace pass with your implementation):\ndef sd_calc(data):\n    pass",
+      "task_record_sha256": "2501eca627a47e5e948e6c6bd7040a567db52cd3b6a45026ba6f6421d118bc6c",
+      "sealed_test_sha256": "86ac9a4cd697e21dcb285ff1173b6b0408b026b91f90b0e565c2ab81886ab619",
+      "index": 37
+    },
+    {
+      "task_id": "MBPP/828",
+      "number": 828,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "text_parsing"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "count_alpha_dig_spl",
+      "prompt_summary": "Write a function to count alphabets,digits and special charactes in a given string.",
+      "prompt_full": "Write a function to count alphabets,digits and special charactes in a given string.\n\nRequired Python API (replace pass with your implementation):\ndef count_alpha_dig_spl(string):\n    pass",
+      "task_record_sha256": "138e90d17371413a4e96b41f850750760defe586263de060952238d586114348",
+      "sealed_test_sha256": "e0be8b6dac3702ef6407b603d1b6409b473c9ad665885826eae5937d6bb36cc4",
+      "index": 38
+    },
+    {
+      "task_id": "MBPP/329",
+      "number": 329,
+      "source_split": "holdout",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "neg_count",
+      "prompt_summary": "Write a python function to count negative numbers in a list.",
+      "prompt_full": "Write a python function to count negative numbers in a list.\n\nRequired Python API (replace pass with your implementation):\ndef neg_count(list):\n    pass",
+      "task_record_sha256": "727c159fefe8b641a57d10807b83ff011a3270175772556829674a0c8283083c",
+      "sealed_test_sha256": "c35cc55bd91933019087a02504cc62c3e8b46ed410a804325ca98c9c8c84f8bb",
+      "index": 39
+    },
+    {
+      "task_id": "MBPP/376",
+      "number": 376,
+      "source_split": "holdout",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "remove_replica",
+      "prompt_summary": "Write a function to remove tuple elements that occur more than once and replace the duplicates with some custom value.",
+      "prompt_full": "Write a function to remove tuple elements that occur more than once and replace the duplicates with some custom value.\n\nRequired Python API (replace pass with your implementation):\ndef remove_replica(test_tup):\n    pass",
+      "task_record_sha256": "8af0e15330ac3652f06b0f3e61d31bd31b55290ac8021bab51a3bdf69bbf4c4e",
+      "sealed_test_sha256": "c195319f806ff7204b2753e135cbbe4698ba3d35992236e971ce14280208d636",
+      "index": 40
+    },
+    {
+      "task_id": "MBPP/949",
+      "number": 949,
+      "source_split": "validation",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "sorting"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "sort_list",
+      "prompt_summary": "Write a function to sort the given tuple list basis the total digits in tuple.",
+      "prompt_full": "Write a function to sort the given tuple list basis the total digits in tuple.\n\nRequired Python API (replace pass with your implementation):\ndef sort_list(test_list):\n    pass",
+      "task_record_sha256": "a0354fc11a0f5429cfa4f6aa364da4fa92aab7afde900f578b59de68fa8c6b83",
+      "sealed_test_sha256": "52cd4a606f8d275289402c96c014c17d47586af7835e804c60c68614aba03360",
+      "index": 41
+    },
+    {
+      "task_id": "MBPP/960",
+      "number": 960,
+      "source_split": "validation",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "combinatorics",
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "get_noOfways",
+      "prompt_summary": "Write a function to solve tiling problem.",
+      "prompt_full": "Write a function to solve tiling problem.\n\nRequired Python API (replace pass with your implementation):\ndef get_noOfways(n):\n    pass",
+      "task_record_sha256": "83aca6bdd1cd2bced42938319ee28bfff8bc3c8e95cb61afbc16dc961b279c4a",
+      "sealed_test_sha256": "98056099da1438d35630af261f01342324fa175a936bf9c6b48fe99695abe768",
+      "index": 42
+    },
+    {
+      "task_id": "MBPP/683",
+      "number": 683,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "number_theory"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "sum_Square",
+      "prompt_summary": "Write a python function to check whether the given number can be represented by sum of two squares or not.",
+      "prompt_full": "Write a python function to check whether the given number can be represented by sum of two squares or not.\n\nRequired Python API (replace pass with your implementation):\ndef sum_Square(n):\n    pass",
+      "task_record_sha256": "e73a675a02420f912aa03a0b2fa6110d2eea711e3a529e56bf41257a5feb0279",
+      "sealed_test_sha256": "eb2bd40dea4b3485109a19d6f8fa60ae1ac4333da68deb76b8aeefeec55d7a51",
+      "index": 43
+    },
+    {
+      "task_id": "MBPP/336",
+      "number": 336,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "calendar_rules"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "check_monthnum",
+      "prompt_summary": "Write a function to check whether the given month name contains 28 days or not.",
+      "prompt_full": "Write a function to check whether the given month name contains 28 days or not.\n\nRequired Python API (replace pass with your implementation):\ndef check_monthnum(monthname1):\n    pass",
+      "task_record_sha256": "a755f32e97627f357eac99e7ac6fd609edb162bfe649f9ec71edd68132cf6924",
+      "sealed_test_sha256": "838ceeb604586fcfd07b885c2b0403c41944c15104f731f6d538bdcce082b03b",
+      "index": 44
+    },
+    {
+      "task_id": "MBPP/956",
+      "number": 956,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "split_list",
+      "prompt_summary": "Write a function to split the given string at uppercase letters by using regex.",
+      "prompt_full": "Write a function to split the given string at uppercase letters by using regex.\n\nRequired Python API (replace pass with your implementation):\ndef split_list(text):\n    pass",
+      "task_record_sha256": "e5f25a6b3630f982da05e866515a3664ee00ab5cea9eb6f0d5abaa7bb5dc13a9",
+      "sealed_test_sha256": "0a20c8644746c6471d0a7fc1728a83962ce33b82ea2fe3229cc47a3d6b09d143",
+      "index": 45
+    },
+    {
+      "task_id": "MBPP/852",
+      "number": 852,
+      "source_split": "holdout",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "remove_negs",
+      "prompt_summary": "Write a python function to remove negative numbers from a list.",
+      "prompt_full": "Write a python function to remove negative numbers from a list.\n\nRequired Python API (replace pass with your implementation):\ndef remove_negs(num_list):\n    pass",
+      "task_record_sha256": "ba70009ff7056eea434df69cf71a2dac1b579bb80a3c1cf0f59ce6569ad0500b",
+      "sealed_test_sha256": "8f3020699c041b1d31beb6a6b3009fecc361ca0a2b650c6ff2cc915917074b02",
+      "index": 46
+    },
+    {
+      "task_id": "MBPP/81",
+      "number": 81,
+      "source_split": "validation",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "zip_tuples",
+      "prompt_summary": "Write a function to zip the two given tuples.",
+      "prompt_full": "Write a function to zip the two given tuples.\n\nRequired Python API (replace pass with your implementation):\ndef zip_tuples(test_tup1, test_tup2):\n    pass",
+      "task_record_sha256": "dbc6473e4b851db11bb1af921ddc96479b92c807f268d7fb7d2f282f8a9399e5",
+      "sealed_test_sha256": "2b2955a0efb3a2e70298d5fb173efe2be789262cceb70ac9a61896a945342179",
+      "index": 47
+    },
+    {
+      "task_id": "MBPP/896",
+      "number": 896,
+      "source_split": "validation",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "sorting"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "sort_list_last",
+      "prompt_summary": "Write a function to sort a list in increasing order by the last element in each tuple from a given list of non-empty tuples.",
+      "prompt_full": "Write a function to sort a list in increasing order by the last element in each tuple from a given list of non-empty tuples.\n\nRequired Python API (replace pass with your implementation):\ndef sort_list_last(tuples):\n    pass",
+      "task_record_sha256": "bfcc38a8f3a0e9855c977838208afecb9dbe763e3f2e97c7e6bc6807a0f7f01f",
+      "sealed_test_sha256": "99bc49a193aca79b5f2626146676296b79c9886a48ff5d5aa82c4a6e58a7a299",
+      "index": 48
+    },
+    {
+      "task_id": "MBPP/386",
+      "number": 386,
+      "source_split": "validation",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "combinatorics",
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "swap_count",
+      "prompt_summary": "Write a function to find out the minimum no of swaps required for bracket balancing in the given string.",
+      "prompt_full": "Write a function to find out the minimum no of swaps required for bracket balancing in the given string.\n\nRequired Python API (replace pass with your implementation):\ndef swap_count(s):\n    pass",
+      "task_record_sha256": "10b7978e3a6498eef344f830a03a5818710d310f2a662cd9f757c7d283c575f5",
+      "sealed_test_sha256": "dc49ade7cc502878656dcdb9b8fdafedacbd8f699aad66c07bb990e3520e7e95",
+      "index": 49
+    },
+    {
+      "task_id": "MBPP/494",
+      "number": 494,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "bitwise"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "binary_to_integer",
+      "prompt_summary": "Write a function to convert the given binary tuple to integer.",
+      "prompt_full": "Write a function to convert the given binary tuple to integer.\n\nRequired Python API (replace pass with your implementation):\ndef binary_to_integer(test_tup):\n    pass",
+      "task_record_sha256": "7b18e3f154efe70a42715a8d1a6b5dc04818e59220b2cca5e2e5e2b6ba8b2ca9",
+      "sealed_test_sha256": "2efaac4d0abff3432ffdc5b0b6740a00fabd24e695ac13bf235cfcc620f9d13f",
+      "index": 50
+    },
+    {
+      "task_id": "MBPP/950",
+      "number": 950,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "calendar_rules"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "chinese_zodiac",
+      "prompt_summary": "Write a function to display sign of the chinese zodiac for given year.",
+      "prompt_full": "Write a function to display sign of the chinese zodiac for given year.\n\nRequired Python API (replace pass with your implementation):\ndef chinese_zodiac(year):\n    pass",
+      "task_record_sha256": "d90e77ad54cb5cbfe9807dbeb9eb69e5661820cfedfc450eb598c19c3e645a92",
+      "sealed_test_sha256": "a3fae1a0541cab4340ee023fe5f76ee2c8401e26db92950d2d346690f47ed0bb",
+      "index": 51
+    },
+    {
+      "task_id": "MBPP/317",
+      "number": 317,
+      "source_split": "holdout",
+      "primary_category": "strings_regex",
+      "skills": [
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "modified_encode",
+      "prompt_summary": "Write a function to reflect the modified run-length encoding from a list.",
+      "prompt_full": "Write a function to reflect the modified run-length encoding from a list.\n\nRequired Python API (replace pass with your implementation):\ndef modified_encode(alist):\n    pass",
+      "task_record_sha256": "a0d04860d949d08f9c96f2ec771466197443fccb8bc12dc81faa0cfe28cd82ee",
+      "sealed_test_sha256": "33e92a6d08ab94571ca4d8391cd902795bf028b461564512bb03ecbe3d2b7153",
+      "index": 52
+    },
+    {
+      "task_id": "MBPP/328",
+      "number": 328,
+      "source_split": "validation",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "rotate_left",
+      "prompt_summary": "Write a function to rotate a given list by specified number of items to the left direction.",
+      "prompt_full": "Write a function to rotate a given list by specified number of items to the left direction.\n\nRequired Python API (replace pass with your implementation):\ndef rotate_left(list1, m, n):\n    pass",
+      "task_record_sha256": "36dd5c3e319b02b5abf807a268f65d5c6239daa2175d8d1e83f1e1ebb2f64204",
+      "sealed_test_sha256": "8253672e0ed324199cb0b2071009ad2e4b37950829fa51cbbb813c9370a99a27",
+      "index": 53
+    },
+    {
+      "task_id": "MBPP/464",
+      "number": 464,
+      "source_split": "validation",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "check_value",
+      "prompt_summary": "Write a function to check if all values are same in a dictionary.",
+      "prompt_full": "Write a function to check if all values are same in a dictionary.\n\nRequired Python API (replace pass with your implementation):\ndef check_value(dict, n):\n    pass",
+      "task_record_sha256": "59dabd4213eef621e269c7730f5368a2f41c5cde9eb3b8c2f4f06d6e38a628fb",
+      "sealed_test_sha256": "d923a2d6ebfed15bdda609b6ddfd6949aba94f6b181fcb450b46814eb7242714",
+      "index": 54
+    },
+    {
+      "task_id": "MBPP/817",
+      "number": 817,
+      "source_split": "holdout",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "lambda"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "div_of_nums",
+      "prompt_summary": "Write a function to find numbers divisible by m or n from a list of numbers using lambda function.",
+      "prompt_full": "Write a function to find numbers divisible by m or n from a list of numbers using lambda function.\n\nRequired Python API (replace pass with your implementation):\ndef div_of_nums(nums, m, n):\n    pass",
+      "task_record_sha256": "cd8052db47d1eb0ec3c2a8fa0d8d6cd9cf683c904072a3567b66e28a5736e5b0",
+      "sealed_test_sha256": "002cb33b71c4f6a461d787864e1d52b3ed3779b395294facf27c4f81e25a62be",
+      "index": 55
+    },
+    {
+      "task_id": "MBPP/702",
+      "number": 702,
+      "source_split": "validation",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "recursion_dp"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "removals",
+      "prompt_summary": "Write a function to find the minimum number of elements that should be removed such that amax-amin<=k.",
+      "prompt_full": "Write a function to find the minimum number of elements that should be removed such that amax-amin<=k.\n\nRequired Python API (replace pass with your implementation):\ndef removals(arr, n, k):\n    pass",
+      "task_record_sha256": "11c7d1d3a3041649f7ae8eb1098d9499fa36cdc8b08257cdfb10999a463598d8",
+      "sealed_test_sha256": "55720d44b87fe6a1d3c716cfd871b2da659c07ba53416992bc8fa66aaf553207",
+      "index": 56
+    },
+    {
+      "task_id": "MBPP/467",
+      "number": 467,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "bitwise"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "decimal_to_Octal",
+      "prompt_summary": "Write a python function to convert decimal number to octal number.",
+      "prompt_full": "Write a python function to convert decimal number to octal number.\n\nRequired Python API (replace pass with your implementation):\ndef decimal_to_Octal(deciNum):\n    pass",
+      "task_record_sha256": "b96ab67bc892215025ee1b4ee6d8c1b6f23febbae091ebb635df6da9173426d9",
+      "sealed_test_sha256": "11bb590dc7eaab72c59544cada8918dbebdbd85b40c9fc94bf772704a936388d",
+      "index": 57
+    },
+    {
+      "task_id": "MBPP/549",
+      "number": 549,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "series_math"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "odd_Num_Sum",
+      "prompt_summary": "Write a python function to find the sum of fifth power of first n odd natural numbers.",
+      "prompt_full": "Write a python function to find the sum of fifth power of first n odd natural numbers.\n\nRequired Python API (replace pass with your implementation):\ndef odd_Num_Sum(n):\n    pass",
+      "task_record_sha256": "eae3f5f060d4aaeb95cce1f988d6ef97b91644905a37e6c046a2b6dc733529bc",
+      "sealed_test_sha256": "5f2d8e214ac6ed9f89c614c407d22e6db01d7bf6e7b94f7401184727b76f7706",
+      "index": 58
+    },
+    {
+      "task_id": "MBPP/73",
+      "number": 73,
+      "source_split": "holdout",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "multiple_split",
+      "prompt_summary": "Write a function to split the given string with multiple delimiters by using regex.",
+      "prompt_full": "Write a function to split the given string with multiple delimiters by using regex.\n\nRequired Python API (replace pass with your implementation):\ndef multiple_split(text):\n    pass",
+      "task_record_sha256": "00acc24095723d4d38d6df7e664f7184888ad577678830f7426f67bb531cdb8d",
+      "sealed_test_sha256": "624a37df936d420852962671f9e9912ab72e0bc43aa038a33493d58386848528",
+      "index": 59
+    },
+    {
+      "task_id": "MBPP/649",
+      "number": 649,
+      "source_split": "holdout",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "sum_Range_list",
+      "prompt_summary": "Write a python function to calculate the sum of the numbers in a list between the indices of a specified range.",
+      "prompt_full": "Write a python function to calculate the sum of the numbers in a list between the indices of a specified range.\n\nRequired Python API (replace pass with your implementation):\ndef sum_Range_list(nums, m, n):\n    pass",
+      "task_record_sha256": "48f707c2e03a0a5124625162115590e9a3776a66c6918c4e040aa4e1c111cb8d",
+      "sealed_test_sha256": "b2264c75c5d68fde3d2e9739f4eac0dc43d0661112671c0c061d72eb6404b8dc",
+      "index": 60
+    },
+    {
+      "task_id": "MBPP/695",
+      "number": 695,
+      "source_split": "validation",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "check_greater",
+      "prompt_summary": "Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple.",
+      "prompt_full": "Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple.\n\nRequired Python API (replace pass with your implementation):\ndef check_greater(test_tup1, test_tup2):\n    pass",
+      "task_record_sha256": "7e5680054277cf06a19342d8c915b951b41311bdc2b12d10ad4214b8748287e2",
+      "sealed_test_sha256": "8e66327fc02edb308b44516436db58621432d2780ef9251a04239127ee4f5c2e",
+      "index": 61
+    },
+    {
+      "task_id": "MBPP/819",
+      "number": 819,
+      "source_split": "validation",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "frequency_count"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "count_duplic",
+      "prompt_summary": "Write a function to count the frequency of consecutive duplicate elements in a given list of numbers.",
+      "prompt_full": "Write a function to count the frequency of consecutive duplicate elements in a given list of numbers.\n\nRequired Python API (replace pass with your implementation):\ndef count_duplic(lists):\n    pass",
+      "task_record_sha256": "e6d9d9d7681f3b7d5c2cf063c15d14ad92d2d75a7ab24341d991f2420d988670",
+      "sealed_test_sha256": "5de74de99013657ee83d613c637392c639e6352f57b419abfbb96022a3810fbc",
+      "index": 62
+    },
+    {
+      "task_id": "MBPP/374",
+      "number": 374,
+      "source_split": "validation",
+      "primary_category": "combinatorial_dp",
+      "skills": [
+        "combinatorics"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "permute_string",
+      "prompt_summary": "Write a function to print all permutations of a given string including duplicates.",
+      "prompt_full": "Write a function to print all permutations of a given string including duplicates.\n\nRequired Python API (replace pass with your implementation):\ndef permute_string(str):\n    pass",
+      "task_record_sha256": "f505980a0d01127894748e74e8b6fc780c3e32e99d124b6387bcef35ca24c14d",
+      "sealed_test_sha256": "df49bc82d7ce2de2da7937308edcbec05a65bb9a000389cb09ca014b5678b8ed",
+      "index": 63
+    },
+    {
+      "task_id": "MBPP/339",
+      "number": 339,
+      "source_split": "validation",
+      "primary_category": "number_bits",
+      "skills": [
+        "number_theory"
+      ],
+      "difficulty_proxy": "algorithmic",
+      "required_name": "find_Divisor",
+      "prompt_summary": "Write a python function to find the maximum occuring divisor in an interval.",
+      "prompt_full": "Write a python function to find the maximum occuring divisor in an interval.\n\nRequired Python API (replace pass with your implementation):\ndef find_Divisor(x, y):\n    pass",
+      "task_record_sha256": "a0fc8f6b2f06104242e4908dae81286b57dac28f8e917712e480704c1dc33af7",
+      "sealed_test_sha256": "c8489b0be4ca13074fd3d3898e4487ea4084199ece545c57485f15e6aff4bb0e",
+      "index": 64
+    },
+    {
+      "task_id": "MBPP/488",
+      "number": 488,
+      "source_split": "holdout",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "geometry"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "area_pentagon",
+      "prompt_summary": "Write a function to find the area of a pentagon.",
+      "prompt_full": "Write a function to find the area of a pentagon.\n\nRequired Python API (replace pass with your implementation):\ndef area_pentagon(a):\n    pass",
+      "task_record_sha256": "080afdc23a68092b5e35229d738c4fec6c76163d7a5b282910016dbab8e77c9a",
+      "sealed_test_sha256": "e91478273913092a9f1227041c89eee9fa428db0132b854945e2ba246e6b0f91",
+      "index": 65
+    },
+    {
+      "task_id": "MBPP/542",
+      "number": 542,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "fill_spaces",
+      "prompt_summary": "Write a function to replace all occurrences of spaces, commas, or dots with a colon in the given string by using regex.",
+      "prompt_full": "Write a function to replace all occurrences of spaces, commas, or dots with a colon in the given string by using regex.\n\nRequired Python API (replace pass with your implementation):\ndef fill_spaces(text):\n    pass",
+      "task_record_sha256": "581ef8c61308221ddb062babc35aa12b0e11806a781fccdbd9eda309f002c783",
+      "sealed_test_sha256": "5d12f88c1c6fd05966361194c41a8b5d42939ca5253c203c3755172fc62cdd25",
+      "index": 66
+    },
+    {
+      "task_id": "MBPP/810",
+      "number": 810,
+      "source_split": "holdout",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "count_variable",
+      "prompt_summary": "Write a function to iterate over elements repeating each as many times as its count.",
+      "prompt_full": "Write a function to iterate over elements repeating each as many times as its count.\n\nRequired Python API (replace pass with your implementation):\ndef count_variable(a, b, c, d):\n    pass",
+      "task_record_sha256": "e0ab5df1f8c558a31d84a75479b0b0acc62ac69d5df158d0397e92cf7a73b684",
+      "sealed_test_sha256": "fd71ced3f2743b8bf883439aebf9e63f5dfcc40cbf922fa5e9267b9f1e9f96d0",
+      "index": 67
+    },
+    {
+      "task_id": "MBPP/713",
+      "number": 713,
+      "source_split": "holdout",
+      "primary_category": "structured_data",
+      "skills": [
+        "dictionary_tuple"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "check_valid",
+      "prompt_summary": "Write a function to check if the given tuple contains all valid values or not.",
+      "prompt_full": "Write a function to check if the given tuple contains all valid values or not.\n\nRequired Python API (replace pass with your implementation):\ndef check_valid(test_tup):\n    pass",
+      "task_record_sha256": "7d1bae22ff4c59a3b6eb1b9631433606a7f341c39773cd2a2bd3ce19311c31a1",
+      "sealed_test_sha256": "378ec1a65f2ac4b2a5b63141acd97869931da814af733110a4352211a9218689",
+      "index": 68
+    },
+    {
+      "task_id": "MBPP/842",
+      "number": 842,
+      "source_split": "validation",
+      "primary_category": "sorting_counting_lambda",
+      "skills": [
+        "frequency_count"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "get_odd_occurence",
+      "prompt_summary": "Write a function to find the number which occurs for odd number of times in the given array.",
+      "prompt_full": "Write a function to find the number which occurs for odd number of times in the given array.\n\nRequired Python API (replace pass with your implementation):\ndef get_odd_occurence(arr, arr_size):\n    pass",
+      "task_record_sha256": "61344893df2a3afab5f969feac7fd062a503ff3eee03f30a7983201f7334108b",
+      "sealed_test_sha256": "73b8bfb3ea71cf8d5bf0587081a1e020f8ea6fb404d80b71b102fc562e69c0a9",
+      "index": 69
+    },
+    {
+      "task_id": "MBPP/48",
+      "number": 48,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "bitwise"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "odd_bit_set_number",
+      "prompt_summary": "Write a python function to set all odd bits of a given number.",
+      "prompt_full": "Write a python function to set all odd bits of a given number.\n\nRequired Python API (replace pass with your implementation):\ndef odd_bit_set_number(n):\n    pass",
+      "task_record_sha256": "38f3ba0ef6d13811c444456cbba27fcc040f7a0c519e0b61cfe724aa3ee62c06",
+      "sealed_test_sha256": "16e7b5b7753a884032b7bc80fdee6cded3168a6831cc0aadea0b98ca55a32825",
+      "index": 70
+    },
+    {
+      "task_id": "MBPP/924",
+      "number": 924,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "arith_geometry"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "max_of_two",
+      "prompt_summary": "Write a function to find maximum of two numbers.",
+      "prompt_full": "Write a function to find maximum of two numbers.\n\nRequired Python API (replace pass with your implementation):\ndef max_of_two(x, y):\n    pass",
+      "task_record_sha256": "6b33ac73ed5798dc5a2120e8cb3ff838495da09ee7bd2ccdbcffb02ff69968d1",
+      "sealed_test_sha256": "1ca6b869720ea9140b085827b879aa8882fec209b5452db70359e7c8bd5aef4d",
+      "index": 71
+    },
+    {
+      "task_id": "MBPP/532",
+      "number": 532,
+      "source_split": "holdout",
+      "primary_category": "strings_regex",
+      "skills": [
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "check_permutation",
+      "prompt_summary": "Write a function to check if the two given strings are permutations of each other.",
+      "prompt_full": "Write a function to check if the two given strings are permutations of each other.\n\nRequired Python API (replace pass with your implementation):\ndef check_permutation(str1, str2):\n    pass",
+      "task_record_sha256": "175960f85f0f17cd9ef99d85b93d6721543db85ed0ddd878fdbe0e7e6cd98867",
+      "sealed_test_sha256": "5085377d3c11cb9c95497e10351b379c6545cad20348567258a891d8fdd4b863",
+      "index": 72
+    },
+    {
+      "task_id": "MBPP/625",
+      "number": 625,
+      "source_split": "holdout",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "swap_List",
+      "prompt_summary": "Write a python function to interchange first and last elements in a given list.",
+      "prompt_full": "Write a python function to interchange first and last elements in a given list.\n\nRequired Python API (replace pass with your implementation):\ndef swap_List(newList):\n    pass",
+      "task_record_sha256": "2392781ead9b348a63dac32d94a238894c16f3cb64714cdf10cadb21a07ef709",
+      "sealed_test_sha256": "09dd9bb67488e2f93d2ed7a884698a4a32c6291a626d7eac46b445f154c8131a",
+      "index": 73
+    },
+    {
+      "task_id": "MBPP/179",
+      "number": 179,
+      "source_split": "holdout",
+      "primary_category": "number_bits",
+      "skills": [
+        "number_theory"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "is_num_keith",
+      "prompt_summary": "Write a function to find if the given number is a keith number or not.",
+      "prompt_full": "Write a function to find if the given number is a keith number or not.\n\nRequired Python API (replace pass with your implementation):\ndef is_num_keith(x):\n    pass",
+      "task_record_sha256": "6239b59c1768906735336f601dfc293be4c0137bd51f7819e3b5468cdd2f69e7",
+      "sealed_test_sha256": "8af6648f7d597d91181b9950c370b58c43eef331bf62e244716e4758483a9e3e",
+      "index": 74
+    },
+    {
+      "task_id": "MBPP/655",
+      "number": 655,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "series_math"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "fifth_Power_Sum",
+      "prompt_summary": "Write a python function to find the sum of fifth power of n natural numbers.",
+      "prompt_full": "Write a python function to find the sum of fifth power of n natural numbers.\n\nRequired Python API (replace pass with your implementation):\ndef fifth_Power_Sum(n):\n    pass",
+      "task_record_sha256": "6eb8e348edd3d44bb35e6f56cfcc3eb743385d2c5b78cd79a062b8592dd22f40",
+      "sealed_test_sha256": "bdf02cb4b4765f63b887abb52b8f6dd49db1f6d6dcb0b653a3e51464ba70b05f",
+      "index": 75
+    },
+    {
+      "task_id": "MBPP/933",
+      "number": 933,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "camel_to_snake",
+      "prompt_summary": "Write a function to convert camel case string to snake case string by using regex.",
+      "prompt_full": "Write a function to convert camel case string to snake case string by using regex.\n\nRequired Python API (replace pass with your implementation):\ndef camel_to_snake(text):\n    pass",
+      "task_record_sha256": "bdd2b8d8b8d017f61b7610c6725e91ae7569f39aa16f9b36590f12527098f144",
+      "sealed_test_sha256": "28b7946c7e1ec64d29de7ca7664438b2809a9363eca9c1d48e20eea86ace8c0a",
+      "index": 76
+    },
+    {
+      "task_id": "MBPP/718",
+      "number": 718,
+      "source_split": "validation",
+      "primary_category": "lists_sequences",
+      "skills": [
+        "list_transform"
+      ],
+      "difficulty_proxy": "basic",
+      "required_name": "alternate_elements",
+      "prompt_summary": "Write a function to create a list taking alternate elements from another given list.",
+      "prompt_full": "Write a function to create a list taking alternate elements from another given list.\n\nRequired Python API (replace pass with your implementation):\ndef alternate_elements(list1):\n    pass",
+      "task_record_sha256": "86af2a88ddef9ffdd688014509223aebb2c66ba6a4354ddb55c945cb2821d313",
+      "sealed_test_sha256": "b98d10c7d2dfd3725ddb59aa12c12fe3eb10eec50bc79973c4840369f2a21ee8",
+      "index": 77
+    },
+    {
+      "task_id": "MBPP/525",
+      "number": 525,
+      "source_split": "validation",
+      "primary_category": "arith_geometry",
+      "skills": [
+        "geometry"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "parallel_lines",
+      "prompt_summary": "Write a python function to check whether two given lines are parallel or not.",
+      "prompt_full": "Write a python function to check whether two given lines are parallel or not.\n\nRequired Python API (replace pass with your implementation):\ndef parallel_lines(line1, line2):\n    pass",
+      "task_record_sha256": "8cdc3b530454c4cb5aee7f94d2cd222ba1cd276b2a344fcf203a29f5d59078b7",
+      "sealed_test_sha256": "0a63a40dae7addadf6fa48a296f5a1377517c6e9e6ee794738cdb72da61718a1",
+      "index": 78
+    },
+    {
+      "task_id": "MBPP/621",
+      "number": 621,
+      "source_split": "holdout",
+      "primary_category": "strings_regex",
+      "skills": [
+        "regex",
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "increment_numerics",
+      "prompt_summary": "Write a function to increment the numeric values in the given strings by k.",
+      "prompt_full": "Write a function to increment the numeric values in the given strings by k.\n\nRequired Python API (replace pass with your implementation):\ndef increment_numerics(test_list, K):\n    pass",
+      "task_record_sha256": "0222586912662d0bcbe6533f96971e71c443e487b70e100f6a060c87cdf1d0e6",
+      "sealed_test_sha256": "5d1aed9acf846d7fed5920b39331391b18044d15102581401b1bcfd52b3f115c",
+      "index": 79
+    },
+    {
+      "task_id": "MBPP/364",
+      "number": 364,
+      "source_split": "validation",
+      "primary_category": "strings_regex",
+      "skills": [
+        "text_parsing"
+      ],
+      "difficulty_proxy": "intermediate",
+      "required_name": "min_flip_to_make_string_alternate",
+      "prompt_summary": "Write a function to find the number of flips required to make the given binary string a sequence of alternate characters.",
+      "prompt_full": "Write a function to find the number of flips required to make the given binary string a sequence of alternate characters.\n\nRequired Python API (replace pass with your implementation):\ndef min_flip_to_make_string_alternate(str):\n    pass",
+      "task_record_sha256": "1403e8257f728a57609ccaa8ee7baddac47d793d9114fa32cdba2c1f7bc64cc0",
+      "sealed_test_sha256": "5e845d48abfa3c191afaf01fcddc4bae54b222d6512462699e40922c66f4bea0",
+      "index": 80
+    }
+  ]
+}

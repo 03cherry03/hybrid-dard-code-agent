@@ -1,0 +1,79 @@
+{
+  "version": "windows_mbpp12_public_v2",
+  "provenance": "Independent prompt-based properties and API checks ONLY. No sealed test source, outcomes, or reference answers were used to choose assertions.",
+  "caution": "Previously examined development cohort; NOT untouched holdout. The prompt leaves some output or domain conventions unspecified. Public tests deliberately do not invent them. Ambiguous MBPP problems are recorded in each contract_status field; sealed outcomes cannot be used as fallback triggers.",
+  "tests": {
+    "MBPP/151": {
+      "method": "direct_oracle",
+      "note": "Coprime means gcd is 1.",
+      "tests": "assert bool(is_coprime(8, 15)) is True, '8 and 15 have no common factor > 1'\nassert bool(is_coprime(12, 18)) is False, '12 and 18 have a common factor 6'\nassert bool(is_coprime(1, 9)) is True, '1 and 9 are coprime'\n",
+      "contract_status": "explicit"
+    },
+    "MBPP/176": {
+      "method": "direct_oracle",
+      "note": "Triangle perimeter is sum of three side lengths.",
+      "tests": "assert perimeter_triangle(3, 4, 5) == 12, '3+4+5 must equal 12'\nassert perimeter_triangle(6, 6, 6) == 18, '6+6+6 must equal 18'\n",
+      "contract_status": "explicit"
+    },
+    "MBPP/178": {
+      "method": "metamorphic_return_or_stdout",
+      "note": "Search outcome must distinguish a present literal from an absent one; the prompt does not state the return type or literal output strings. Do not assume either.",
+      "tests": "import contextlib as _ctx\nimport io as _io\ndef _observe_search(_patterns,_text):\n    _stream=_io.StringIO()\n    with _ctx.redirect_stdout(_stream):\n        _returned=string_literals(_patterns,_text)\n    return _returned,_stream.getvalue()\n_yes=_observe_search([\"cat\"],\"a cat is here\")\n_no=_observe_search([\"cat\"],\"a dog is here\")\nassert _yes != _no, \"Search must distinguish a matching from a nonmatching literal\"\n_second_yes=_observe_search([\"bird\"],\"a bird is here\")\n_second_no=_observe_search([\"bird\"],\"a cat is here\")\nassert _second_yes != _second_no, \"Search must work for different literals\"\n",
+      "contract_status": "underspecified"
+    },
+    "MBPP/200": {
+      "method": "direct_oracle",
+      "note": "Indices of all tied maxima; zero-based positions.",
+      "tests": "assert list(position_max([3, 8, 1, 8, 5])) == [1, 3], 'Return both zero-based positions of tied maxima'\nassert list(position_max([9])) == [0], 'One-element list has maximum at position zero'\n",
+      "contract_status": "explicit"
+    },
+    "MBPP/209": {
+      "method": "heap_mutation_contract",
+      "note": "Given an actual min-heap, delete its least item and insert the replacement. Return value is not specified in the prompt and is NOT asserted. Input outside the min-heap precondition is not tested.",
+      "tests": "import heapq as _hp\ndef _verify_heap_replace(_values,_new,_expected):\n    _heap=list(_values)\n    _hp.heapify(_heap)\n    _before_len=len(_heap)\n    heap_replace(_heap,_new)\n    assert len(_heap)==_before_len, \"Heap replacement preserves length\"\n    assert sorted(_heap)==_expected, \"Remove the minimum and insert new value\"\n    assert all(_heap[(i-1)//2]<=_heap[i] for i in range(1,len(_heap))), \"Must remain min-heap\"\n_verify_heap_replace([2,5,7,9],4,[4,5,7,9])\n_verify_heap_replace([-5,0,3,8],-2,[-2,0,3,8])\n_verify_heap_replace([1,1,2,3],1,[1,1,2,3])\n",
+      "contract_status": "underspecified"
+    },
+    "MBPP/212": {
+      "method": "direct_oracle",
+      "note": "Sum of k**4 over natural numbers from 1 through n.",
+      "tests": "assert fourth_Power_Sum(1) == 1, 'First natural number to fourth power is 1'\nassert fourth_Power_Sum(3) == 98, '1+16+81 equals 98'\nassert fourth_Power_Sum(4) == 354, '1+16+81+256 equals 354'\n",
+      "contract_status": "explicit"
+    },
+    "MBPP/228": {
+      "method": "polarity_and_index_agnostic_properties",
+      "note": "Prompt says bits UNSET, function name says bits SET; neither indexing convention is stated. Verify only properties shared by these plausible interpretations and report the ambiguity rather than tailor to sealed tests.",
+      "tests": "_z=all_Bits_Set_In_The_Given_Range(0,1,3)\n_o=all_Bits_Set_In_The_Given_Range(255,1,3)\nassert isinstance(_z,(bool,int)) and isinstance(_o,(bool,int)), \"Expected boolean-like result\"\nassert bool(_z)!=bool(_o), \"All zero bits and all one bits differ\"\nfor _n in (0,255,7):\n    assert all_Bits_Set_In_The_Given_Range(_n,1,3)==all_Bits_Set_In_The_Given_Range(_n|(1<<20),1,3), \"Outside bits may not alter range check\"\nassert all_Bits_Set_In_The_Given_Range(0,3,5)!=all_Bits_Set_In_The_Given_Range(255,3,5), \"Another checked range must be responsive\"\n",
+      "contract_status": "underspecified"
+    },
+    "MBPP/236": {
+      "method": "domain_conservative_geometry",
+      "note": "Meaning of N/K, exact packing orientation and N<K sentinel are not specified. Do NOT assert an answer for impossible N<K or infer conventions from sealed grading.",
+      "tests": "assert No_of_Triangle(5,5)==1, \"A same-size equilateral triangle fits exactly once\"\nassert No_of_Triangle(6,6)==1, \"Equal sizes still fit exactly once\"\n_more=No_of_Triangle(10,5)\nassert isinstance(_more,int) and _more>=1, \"A larger triangle can contain at least one smaller triangle\"\n",
+      "contract_status": "underspecified"
+    },
+    "MBPP/249": {
+      "method": "set_semantics_unique_inputs",
+      "note": "Output ordering and duplicate multiplicity are not specified. Use distinct inputs, compare sets without imposing sorting.",
+      "tests": "assert set(intersection_array([1, 2, 4], [4, 5, 2])) == {2, 4}, 'Return values present in both arrays'\nassert set(intersection_array([1, 2], [3, 4])) == set(), 'Disjoint arrays have no intersection'\n",
+      "contract_status": "underspecified"
+    },
+    "MBPP/258": {
+      "method": "direct_oracle",
+      "note": "Count odd elements including negatives.",
+      "tests": "assert count_odd([2, 5, 7, 8]) == 2, 'Only 5 and 7 are odd'\nassert count_odd([]) == 0, 'Empty list has no odd elements'\nassert count_odd([-3, -2, -1]) == 2, 'Negative odd integers count too'\n",
+      "contract_status": "explicit"
+    },
+    "MBPP/314": {
+      "method": "adjacency_unambiguous_cases",
+      "note": "Neighbor definition and diagonal treatment are not explicit. Only cases with adjacent-column zeros or one column are checked.",
+      "tests": "assert max_sum_rectangular_grid([[7],[11]],1)==11, \"Select the larger value from one column\"\nassert max_sum_rectangular_grid([[5,0,4],[0,0,0]],3)==9, \"Separated nonzero columns may both be chosen\"\nassert max_sum_rectangular_grid([[0,0],[0,0]],2)==0, \"Zero grid has zero maximum\"\nassert max_sum_rectangular_grid([[4,0,5,0],[0,0,0,0]],4)==9, \"Separated columns may both be chosen\"\n",
+      "contract_status": "underspecified"
+    },
+    "MBPP/320": {
+      "method": "direct_oracle",
+      "note": "Square of sum minus sum of squares.",
+      "tests": "assert sum_difference(1) == 0, 'Single term has no difference'\nassert sum_difference(3) == 22, '(1+2+3)**2 - (1+4+9) equals 22'\nassert sum_difference(5) == 170, '15**2 - (1+4+9+16+25) equals 170'\n",
+      "contract_status": "explicit"
+    }
+  }
+}

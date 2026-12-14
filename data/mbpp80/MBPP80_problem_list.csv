@@ -1,0 +1,401 @@
+﻿index,task_id,primary_category,skills,difficulty_proxy,source_split,required_name,prompt_summary,prompt_full
+1,MBPP/387,number_bits,bitwise,intermediate,holdout,even_or_odd,Write a python function to check whether the hexadecimal number is even or odd.,"Write a python function to check whether the hexadecimal number is even or odd.
+
+Required Python API (replace pass with your implementation):
+def even_or_odd(N):
+    pass"
+2,MBPP/848,arith_geometry,geometry,basic,validation,area_trapezium,Write a function to find the area of a trapezium.,"Write a function to find the area of a trapezium.
+
+Required Python API (replace pass with your implementation):
+def area_trapezium(base1, base2, height):
+    pass"
+3,MBPP/913,strings_regex,regex|text_parsing,basic,validation,end_num,Write a function to check for a number at the end of a string.,"Write a function to check for a number at the end of a string.
+
+Required Python API (replace pass with your implementation):
+def end_num(string):
+    pass"
+4,MBPP/670,lists_sequences,list_transform,intermediate,validation,decreasing_trend,Write a python function to check whether a sequence of numbers has a decreasing trend or not.,"Write a python function to check whether a sequence of numbers has a decreasing trend or not.
+
+Required Python API (replace pass with your implementation):
+def decreasing_trend(nums):
+    pass"
+5,MBPP/642,structured_data,dictionary_tuple,intermediate,holdout,remove_similar_row,Write a function to remove similar rows from the given tuple matrix.,"Write a function to remove similar rows from the given tuple matrix.
+
+Required Python API (replace pass with your implementation):
+def remove_similar_row(test_list):
+    pass"
+6,MBPP/939,sorting_counting_lambda,sorting,intermediate,holdout,sorted_models,Write a function to sort a list of dictionaries using lambda function.,"Write a function to sort a list of dictionaries using lambda function.
+
+Required Python API (replace pass with your implementation):
+def sorted_models(models):
+    pass"
+7,MBPP/923,combinatorial_dp,recursion_dp,algorithmic,validation,super_seq,Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.,"Write a function to find the length of the shortest string that has both str1 and str2 as subsequences.
+
+Required Python API (replace pass with your implementation):
+def super_seq(X, Y, m, n):
+    pass"
+8,MBPP/155,number_bits,bitwise,basic,holdout,even_bit_toggle_number,Write a python function to toggle all even bits of a given number.,"Write a python function to toggle all even bits of a given number.
+
+Required Python API (replace pass with your implementation):
+def even_bit_toggle_number(n):
+    pass"
+9,MBPP/52,arith_geometry,geometry,basic,validation,parallelogram_area,Write a function to caluclate area of a parallelogram.,"Write a function to caluclate area of a parallelogram.
+
+Required Python API (replace pass with your implementation):
+def parallelogram_area(b, h):
+    pass"
+10,MBPP/964,strings_regex,text_parsing,basic,validation,word_len,Write a python function to check whether the length of the word is even or not.,"Write a python function to check whether the length of the word is even or not.
+
+Required Python API (replace pass with your implementation):
+def word_len(s):
+    pass"
+11,MBPP/503,lists_sequences,list_transform,basic,holdout,add_consecutive_nums,Write a function to add consecutive numbers of a given list.,"Write a function to add consecutive numbers of a given list.
+
+Required Python API (replace pass with your implementation):
+def add_consecutive_nums(nums):
+    pass"
+12,MBPP/779,structured_data,dictionary_tuple,intermediate,holdout,unique_sublists,Write a function to count the number of unique lists within a list.,"Write a function to count the number of unique lists within a list.
+
+Required Python API (replace pass with your implementation):
+def unique_sublists(list1):
+    pass"
+13,MBPP/37,sorting_counting_lambda,sorting,basic,holdout,sort_mixed_list,Write a function to sort a given mixed list of integers and strings.,"Write a function to sort a given mixed list of integers and strings.
+
+Required Python API (replace pass with your implementation):
+def sort_mixed_list(mixed_list):
+    pass"
+14,MBPP/60,combinatorial_dp,recursion_dp,algorithmic,holdout,max_len_sub,Write a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.,"Write a function to find the maximum length of the subsequence with difference between adjacent elements for the given array.
+
+Required Python API (replace pass with your implementation):
+def max_len_sub(arr, n):
+    pass"
+15,MBPP/498,number_bits,number_theory,basic,holdout,gcd,Write a python function to find gcd of two positive integers.,"Write a python function to find gcd of two positive integers.
+
+Required Python API (replace pass with your implementation):
+def gcd(x, y):
+    pass"
+16,MBPP/789,arith_geometry,geometry,basic,validation,perimeter_polygon,Write a function to calculate the perimeter of a regular polygon.,"Write a function to calculate the perimeter of a regular polygon.
+
+Required Python API (replace pass with your implementation):
+def perimeter_polygon(s, l):
+    pass"
+17,MBPP/495,strings_regex,regex|text_parsing,intermediate,validation,remove_lowercase,Write a function to remove lowercase substrings from a given string by using regex.,"Write a function to remove lowercase substrings from a given string by using regex.
+
+Required Python API (replace pass with your implementation):
+def remove_lowercase(str1):
+    pass"
+18,MBPP/844,lists_sequences,list_transform,intermediate,validation,get_Number,Write a python function to find the kth element in an array containing odd elements first and then even elements.,"Write a python function to find the kth element in an array containing odd elements first and then even elements.
+
+Required Python API (replace pass with your implementation):
+def get_Number(n, k):
+    pass"
+19,MBPP/694,structured_data,dictionary_tuple,intermediate,holdout,extract_unique,Write a function to extract unique values from the given dictionary values.,"Write a function to extract unique values from the given dictionary values.
+
+Required Python API (replace pass with your implementation):
+def extract_unique(test_dict):
+    pass"
+20,MBPP/861,sorting_counting_lambda,lambda,intermediate,holdout,anagram_lambda,Write a function to find all anagrams of a string in a given list of strings using lambda function.,"Write a function to find all anagrams of a string in a given list of strings using lambda function.
+
+Required Python API (replace pass with your implementation):
+def anagram_lambda(texts, str):
+    pass"
+21,MBPP/416,combinatorial_dp,recursion_dp,algorithmic,holdout,breakSum,Write a function to find the maximum sum we can make by dividing number in three parts recursively and summing them up together for the given number.,"Write a function to find the maximum sum we can make by dividing number in three parts recursively and summing them up together for the given number.
+
+Required Python API (replace pass with your implementation):
+def breakSum(n):
+    pass"
+22,MBPP/957,number_bits,bitwise,intermediate,holdout,get_First_Set_Bit_Pos,Write a python function to get the position of rightmost set bit.,"Write a python function to get the position of rightmost set bit.
+
+Required Python API (replace pass with your implementation):
+def get_First_Set_Bit_Pos(n):
+    pass"
+23,MBPP/837,arith_geometry,series_math,basic,validation,cube_Sum,Write a python function to find the cube sum of first n odd natural numbers.,"Write a python function to find the cube sum of first n odd natural numbers.
+
+Required Python API (replace pass with your implementation):
+def cube_Sum(n):
+    pass"
+24,MBPP/546,strings_regex,text_parsing,intermediate,validation,last_occurence_char,Write a function to find the last occurrence of a character in a string.,"Write a function to find the last occurrence of a character in a string.
+
+Required Python API (replace pass with your implementation):
+def last_occurence_char(string, char):
+    pass"
+25,MBPP/908,lists_sequences,list_transform,intermediate,validation,find_fixed_point,Write a function to find the fixed point in the given array.,"Write a function to find the fixed point in the given array.
+
+Required Python API (replace pass with your implementation):
+def find_fixed_point(arr, n):
+    pass"
+26,MBPP/833,structured_data,dictionary_tuple,basic,validation,get_key,Write a function to get dictionary keys as a list.,"Write a function to get dictionary keys as a list.
+
+Required Python API (replace pass with your implementation):
+def get_key(dict):
+    pass"
+27,MBPP/946,sorting_counting_lambda,frequency_count,intermediate,validation,most_common_elem,Write a function to find the most common elements and their counts of a specified text.,"Write a function to find the most common elements and their counts of a specified text.
+
+Required Python API (replace pass with your implementation):
+def most_common_elem(s, a):
+    pass"
+28,MBPP/510,combinatorial_dp,combinatorics|recursion_dp,algorithmic,validation,no_of_subsequences,Write a function to find the number of subsequences having product smaller than k for the given non negative array.,"Write a function to find the number of subsequences having product smaller than k for the given non negative array.
+
+Required Python API (replace pass with your implementation):
+def no_of_subsequences(arr, k):
+    pass"
+29,MBPP/47,number_bits,number_theory,algorithmic,validation,compute_Last_Digit,Write a python function to find the last digit when factorial of a divides factorial of b.,"Write a python function to find the last digit when factorial of a divides factorial of b.
+
+Required Python API (replace pass with your implementation):
+def compute_Last_Digit(A, B):
+    pass"
+30,MBPP/954,arith_geometry,arith_geometry,basic,validation,profit_amount,Write a function that gives profit amount if the given amount has profit else return none.,"Write a function that gives profit amount if the given amount has profit else return none.
+
+Required Python API (replace pass with your implementation):
+def profit_amount(actual_cost, sale_amount):
+    pass"
+31,MBPP/944,strings_regex,regex|text_parsing,intermediate,validation,num_position,Write a function to separate and print the numbers and their position of a given string.,"Write a function to separate and print the numbers and their position of a given string.
+
+Required Python API (replace pass with your implementation):
+def num_position(text):
+    pass"
+32,MBPP/898,lists_sequences,list_transform,intermediate,validation,extract_elements,"Write a function to extract specified number of elements from a given list, which follow each other continuously.","Write a function to extract specified number of elements from a given list, which follow each other continuously.
+
+Required Python API (replace pass with your implementation):
+def extract_elements(numbers, n):
+    pass"
+33,MBPP/888,structured_data,dictionary_tuple,intermediate,validation,substract_elements,Write a function to substract the elements of the given nested tuples.,"Write a function to substract the elements of the given nested tuples.
+
+Required Python API (replace pass with your implementation):
+def substract_elements(test_tup1, test_tup2):
+    pass"
+34,MBPP/362,sorting_counting_lambda,frequency_count,basic,holdout,max_occurrences,Write a python function to find the item with maximum occurrences in a given list.,"Write a python function to find the item with maximum occurrences in a given list.
+
+Required Python API (replace pass with your implementation):
+def max_occurrences(nums):
+    pass"
+35,MBPP/348,combinatorial_dp,combinatorics|recursion_dp,algorithmic,validation,find_ways,Write a function to count sequences of given length having non-negative prefix sums that can be generated by given values.,"Write a function to count sequences of given length having non-negative prefix sums that can be generated by given values.
+
+Required Python API (replace pass with your implementation):
+def find_ways(M):
+    pass"
+36,MBPP/714,number_bits,number_theory,algorithmic,validation,count_Fac,Write a python function to count the number of distinct power of prime factor of given number.,"Write a python function to count the number of distinct power of prime factor of given number.
+
+Required Python API (replace pass with your implementation):
+def count_Fac(n):
+    pass"
+37,MBPP/717,arith_geometry,arith_geometry,intermediate,holdout,sd_calc,Write a function to calculate the standard deviation.,"Write a function to calculate the standard deviation.
+
+Required Python API (replace pass with your implementation):
+def sd_calc(data):
+    pass"
+38,MBPP/828,strings_regex,text_parsing,basic,validation,count_alpha_dig_spl,"Write a function to count alphabets,digits and special charactes in a given string.","Write a function to count alphabets,digits and special charactes in a given string.
+
+Required Python API (replace pass with your implementation):
+def count_alpha_dig_spl(string):
+    pass"
+39,MBPP/329,lists_sequences,list_transform,basic,holdout,neg_count,Write a python function to count negative numbers in a list.,"Write a python function to count negative numbers in a list.
+
+Required Python API (replace pass with your implementation):
+def neg_count(list):
+    pass"
+40,MBPP/376,structured_data,dictionary_tuple,intermediate,holdout,remove_replica,Write a function to remove tuple elements that occur more than once and replace the duplicates with some custom value.,"Write a function to remove tuple elements that occur more than once and replace the duplicates with some custom value.
+
+Required Python API (replace pass with your implementation):
+def remove_replica(test_tup):
+    pass"
+41,MBPP/949,sorting_counting_lambda,sorting,intermediate,validation,sort_list,Write a function to sort the given tuple list basis the total digits in tuple.,"Write a function to sort the given tuple list basis the total digits in tuple.
+
+Required Python API (replace pass with your implementation):
+def sort_list(test_list):
+    pass"
+42,MBPP/960,combinatorial_dp,combinatorics|recursion_dp,algorithmic,validation,get_noOfways,Write a function to solve tiling problem.,"Write a function to solve tiling problem.
+
+Required Python API (replace pass with your implementation):
+def get_noOfways(n):
+    pass"
+43,MBPP/683,number_bits,number_theory,algorithmic,holdout,sum_Square,Write a python function to check whether the given number can be represented by sum of two squares or not.,"Write a python function to check whether the given number can be represented by sum of two squares or not.
+
+Required Python API (replace pass with your implementation):
+def sum_Square(n):
+    pass"
+44,MBPP/336,arith_geometry,calendar_rules,basic,validation,check_monthnum,Write a function to check whether the given month name contains 28 days or not.,"Write a function to check whether the given month name contains 28 days or not.
+
+Required Python API (replace pass with your implementation):
+def check_monthnum(monthname1):
+    pass"
+45,MBPP/956,strings_regex,regex|text_parsing,intermediate,validation,split_list,Write a function to split the given string at uppercase letters by using regex.,"Write a function to split the given string at uppercase letters by using regex.
+
+Required Python API (replace pass with your implementation):
+def split_list(text):
+    pass"
+46,MBPP/852,lists_sequences,list_transform,basic,holdout,remove_negs,Write a python function to remove negative numbers from a list.,"Write a python function to remove negative numbers from a list.
+
+Required Python API (replace pass with your implementation):
+def remove_negs(num_list):
+    pass"
+47,MBPP/81,structured_data,dictionary_tuple,basic,validation,zip_tuples,Write a function to zip the two given tuples.,"Write a function to zip the two given tuples.
+
+Required Python API (replace pass with your implementation):
+def zip_tuples(test_tup1, test_tup2):
+    pass"
+48,MBPP/896,sorting_counting_lambda,sorting,intermediate,validation,sort_list_last,Write a function to sort a list in increasing order by the last element in each tuple from a given list of non-empty tuples.,"Write a function to sort a list in increasing order by the last element in each tuple from a given list of non-empty tuples.
+
+Required Python API (replace pass with your implementation):
+def sort_list_last(tuples):
+    pass"
+49,MBPP/386,combinatorial_dp,combinatorics|recursion_dp,algorithmic,validation,swap_count,Write a function to find out the minimum no of swaps required for bracket balancing in the given string.,"Write a function to find out the minimum no of swaps required for bracket balancing in the given string.
+
+Required Python API (replace pass with your implementation):
+def swap_count(s):
+    pass"
+50,MBPP/494,number_bits,bitwise,intermediate,holdout,binary_to_integer,Write a function to convert the given binary tuple to integer.,"Write a function to convert the given binary tuple to integer.
+
+Required Python API (replace pass with your implementation):
+def binary_to_integer(test_tup):
+    pass"
+51,MBPP/950,arith_geometry,calendar_rules,basic,validation,chinese_zodiac,Write a function to display sign of the chinese zodiac for given year.,"Write a function to display sign of the chinese zodiac for given year.
+
+Required Python API (replace pass with your implementation):
+def chinese_zodiac(year):
+    pass"
+52,MBPP/317,strings_regex,text_parsing,intermediate,holdout,modified_encode,Write a function to reflect the modified run-length encoding from a list.,"Write a function to reflect the modified run-length encoding from a list.
+
+Required Python API (replace pass with your implementation):
+def modified_encode(alist):
+    pass"
+53,MBPP/328,lists_sequences,list_transform,basic,validation,rotate_left,Write a function to rotate a given list by specified number of items to the left direction.,"Write a function to rotate a given list by specified number of items to the left direction.
+
+Required Python API (replace pass with your implementation):
+def rotate_left(list1, m, n):
+    pass"
+54,MBPP/464,structured_data,dictionary_tuple,basic,validation,check_value,Write a function to check if all values are same in a dictionary.,"Write a function to check if all values are same in a dictionary.
+
+Required Python API (replace pass with your implementation):
+def check_value(dict, n):
+    pass"
+55,MBPP/817,sorting_counting_lambda,lambda,intermediate,holdout,div_of_nums,Write a function to find numbers divisible by m or n from a list of numbers using lambda function.,"Write a function to find numbers divisible by m or n from a list of numbers using lambda function.
+
+Required Python API (replace pass with your implementation):
+def div_of_nums(nums, m, n):
+    pass"
+56,MBPP/702,combinatorial_dp,recursion_dp,algorithmic,validation,removals,Write a function to find the minimum number of elements that should be removed such that amax-amin<=k.,"Write a function to find the minimum number of elements that should be removed such that amax-amin<=k.
+
+Required Python API (replace pass with your implementation):
+def removals(arr, n, k):
+    pass"
+57,MBPP/467,number_bits,bitwise,intermediate,holdout,decimal_to_Octal,Write a python function to convert decimal number to octal number.,"Write a python function to convert decimal number to octal number.
+
+Required Python API (replace pass with your implementation):
+def decimal_to_Octal(deciNum):
+    pass"
+58,MBPP/549,arith_geometry,series_math,basic,validation,odd_Num_Sum,Write a python function to find the sum of fifth power of first n odd natural numbers.,"Write a python function to find the sum of fifth power of first n odd natural numbers.
+
+Required Python API (replace pass with your implementation):
+def odd_Num_Sum(n):
+    pass"
+59,MBPP/73,strings_regex,regex|text_parsing,intermediate,holdout,multiple_split,Write a function to split the given string with multiple delimiters by using regex.,"Write a function to split the given string with multiple delimiters by using regex.
+
+Required Python API (replace pass with your implementation):
+def multiple_split(text):
+    pass"
+60,MBPP/649,lists_sequences,list_transform,basic,holdout,sum_Range_list,Write a python function to calculate the sum of the numbers in a list between the indices of a specified range.,"Write a python function to calculate the sum of the numbers in a list between the indices of a specified range.
+
+Required Python API (replace pass with your implementation):
+def sum_Range_list(nums, m, n):
+    pass"
+61,MBPP/695,structured_data,dictionary_tuple,basic,validation,check_greater,Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple.,"Write a function to check if each element of the second tuple is greater than its corresponding index in the first tuple.
+
+Required Python API (replace pass with your implementation):
+def check_greater(test_tup1, test_tup2):
+    pass"
+62,MBPP/819,sorting_counting_lambda,frequency_count,intermediate,validation,count_duplic,Write a function to count the frequency of consecutive duplicate elements in a given list of numbers.,"Write a function to count the frequency of consecutive duplicate elements in a given list of numbers.
+
+Required Python API (replace pass with your implementation):
+def count_duplic(lists):
+    pass"
+63,MBPP/374,combinatorial_dp,combinatorics,intermediate,validation,permute_string,Write a function to print all permutations of a given string including duplicates.,"Write a function to print all permutations of a given string including duplicates.
+
+Required Python API (replace pass with your implementation):
+def permute_string(str):
+    pass"
+64,MBPP/339,number_bits,number_theory,algorithmic,validation,find_Divisor,Write a python function to find the maximum occuring divisor in an interval.,"Write a python function to find the maximum occuring divisor in an interval.
+
+Required Python API (replace pass with your implementation):
+def find_Divisor(x, y):
+    pass"
+65,MBPP/488,arith_geometry,geometry,basic,holdout,area_pentagon,Write a function to find the area of a pentagon.,"Write a function to find the area of a pentagon.
+
+Required Python API (replace pass with your implementation):
+def area_pentagon(a):
+    pass"
+66,MBPP/542,strings_regex,regex|text_parsing,basic,validation,fill_spaces,"Write a function to replace all occurrences of spaces, commas, or dots with a colon in the given string by using regex.","Write a function to replace all occurrences of spaces, commas, or dots with a colon in the given string by using regex.
+
+Required Python API (replace pass with your implementation):
+def fill_spaces(text):
+    pass"
+67,MBPP/810,lists_sequences,list_transform,intermediate,holdout,count_variable,Write a function to iterate over elements repeating each as many times as its count.,"Write a function to iterate over elements repeating each as many times as its count.
+
+Required Python API (replace pass with your implementation):
+def count_variable(a, b, c, d):
+    pass"
+68,MBPP/713,structured_data,dictionary_tuple,intermediate,holdout,check_valid,Write a function to check if the given tuple contains all valid values or not.,"Write a function to check if the given tuple contains all valid values or not.
+
+Required Python API (replace pass with your implementation):
+def check_valid(test_tup):
+    pass"
+69,MBPP/842,sorting_counting_lambda,frequency_count,intermediate,validation,get_odd_occurence,Write a function to find the number which occurs for odd number of times in the given array.,"Write a function to find the number which occurs for odd number of times in the given array.
+
+Required Python API (replace pass with your implementation):
+def get_odd_occurence(arr, arr_size):
+    pass"
+70,MBPP/48,number_bits,bitwise,intermediate,holdout,odd_bit_set_number,Write a python function to set all odd bits of a given number.,"Write a python function to set all odd bits of a given number.
+
+Required Python API (replace pass with your implementation):
+def odd_bit_set_number(n):
+    pass"
+71,MBPP/924,arith_geometry,arith_geometry,basic,validation,max_of_two,Write a function to find maximum of two numbers.,"Write a function to find maximum of two numbers.
+
+Required Python API (replace pass with your implementation):
+def max_of_two(x, y):
+    pass"
+72,MBPP/532,strings_regex,text_parsing,intermediate,holdout,check_permutation,Write a function to check if the two given strings are permutations of each other.,"Write a function to check if the two given strings are permutations of each other.
+
+Required Python API (replace pass with your implementation):
+def check_permutation(str1, str2):
+    pass"
+73,MBPP/625,lists_sequences,list_transform,basic,holdout,swap_List,Write a python function to interchange first and last elements in a given list.,"Write a python function to interchange first and last elements in a given list.
+
+Required Python API (replace pass with your implementation):
+def swap_List(newList):
+    pass"
+74,MBPP/179,number_bits,number_theory,basic,holdout,is_num_keith,Write a function to find if the given number is a keith number or not.,"Write a function to find if the given number is a keith number or not.
+
+Required Python API (replace pass with your implementation):
+def is_num_keith(x):
+    pass"
+75,MBPP/655,arith_geometry,series_math,basic,validation,fifth_Power_Sum,Write a python function to find the sum of fifth power of n natural numbers.,"Write a python function to find the sum of fifth power of n natural numbers.
+
+Required Python API (replace pass with your implementation):
+def fifth_Power_Sum(n):
+    pass"
+76,MBPP/933,strings_regex,regex|text_parsing,intermediate,validation,camel_to_snake,Write a function to convert camel case string to snake case string by using regex.,"Write a function to convert camel case string to snake case string by using regex.
+
+Required Python API (replace pass with your implementation):
+def camel_to_snake(text):
+    pass"
+77,MBPP/718,lists_sequences,list_transform,basic,validation,alternate_elements,Write a function to create a list taking alternate elements from another given list.,"Write a function to create a list taking alternate elements from another given list.
+
+Required Python API (replace pass with your implementation):
+def alternate_elements(list1):
+    pass"
+78,MBPP/525,arith_geometry,geometry,intermediate,validation,parallel_lines,Write a python function to check whether two given lines are parallel or not.,"Write a python function to check whether two given lines are parallel or not.
+
+Required Python API (replace pass with your implementation):
+def parallel_lines(line1, line2):
+    pass"
+79,MBPP/621,strings_regex,regex|text_parsing,intermediate,holdout,increment_numerics,Write a function to increment the numeric values in the given strings by k.,"Write a function to increment the numeric values in the given strings by k.
+
+Required Python API (replace pass with your implementation):
+def increment_numerics(test_list, K):
+    pass"
+80,MBPP/364,strings_regex,text_parsing,intermediate,validation,min_flip_to_make_string_alternate,Write a function to find the number of flips required to make the given binary string a sequence of alternate characters.,"Write a function to find the number of flips required to make the given binary string a sequence of alternate characters.
+
+Required Python API (replace pass with your implementation):
+def min_flip_to_make_string_alternate(str):
+    pass"
